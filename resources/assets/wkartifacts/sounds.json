@@ -1,0 +1,391 @@
+{
+  "translocator_start": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_translocator_start1",
+      "wkartifacts:item_artifact_translocator_start2"
+    ]
+  },
+  "translocator_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_translocator_loop"]
+  },
+  "translocator_use": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_translocator_use"]
+  },
+  "translocator_empty": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_translocator_empty"]
+  },
+  "translocator_ready": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_translocator_ready"]
+  },
+  "translocator_gib": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_translocator_gib"]
+  },
+  "translocator_frag_ready": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_translocator_frag_ready"]
+  },
+  "sledgehammer_swing": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_sledge_swing"]
+  },
+  "sledgehammer_hit_heavy": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_sledge_hit_heavy"]
+  },
+  "sledgehammer_hit_light": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_sledge_hit_light"]
+  },
+  "sledgehammer_hit_fracture": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_sledge_hit_fracture"]
+  },
+  "sledgehammer_rift_tear": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_sledge_rift_tear"]
+  },
+  "sledgehammer_rift_traverse": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_sledge_rift_traverse"]
+  },
+  "spear_throw": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_return_rebar_throw"]
+  },
+  "rebar_throw": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_rebar_thrown"]
+  },
+  "rebar_catch": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_return_rebar_catch"]
+  },
+  "rebar_callback_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_return_rebar_callback_loop"]
+  },
+  "rebar_impact": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_rebar_heavy_impact"]
+  },
+  "rebar_ricochet": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_rebar_ricochet"]
+  },
+  "cb_activate": {
+   "category": "players",
+    "sounds": ["wkartifacts:item_trinket_squeakytoy"]
+  },
+  "pp_charge": {
+   "category": "players",
+    "sounds": ["wkartifacts:item_trinket_pulse_pump_charge"]
+  },
+  "scissors_flying_loop": {
+    "sounds": ["wkartifacts:item_artifact_scissors_flying_loop"]
+  },
+  "scissors_loitering_loop": {
+    "sounds": ["wkartifacts:item_artifact_scissors_loitering_loop"]
+  },
+  "scissors_returning": {
+    "sounds": ["wkartifacts:item_artifact_scissors_return_call"]
+  },
+  "scissors_return_catch": {
+    "sounds": ["wkartifacts:item_artifact_scissors_return_catch"]
+  },
+  "scissors_swing_nc": {
+    "sounds": [
+      "wkartifacts:item_artifact_scissors_swing_no_charge1",
+      "wkartifacts:item_artifact_scissors_swing_no_charge2",
+      "wkartifacts:item_artifact_scissors_swing_no_charge3",
+      "wkartifacts:item_artifact_scissors_swing_no_charge4",
+      "wkartifacts:item_artifact_scissors_swing_no_charge5"
+    ]
+  },
+  "scissors_swing": {
+    "sounds": [
+      "wkartifacts:item_artifact_scissors_swing1",
+      "wkartifacts:item_artifact_scissors_swing2",
+      "wkartifacts:item_artifact_scissors_swing3",
+      "wkartifacts:item_artifact_scissors_swing4",
+      "wkartifacts:item_artifact_scissors_swing5"
+    ]
+  },
+  "timepiece_active_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_timepiece_active_loop"]
+  },
+  "timepiece_empty": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_timepiece_empty"
+    ]
+  },
+  "timepiece_toggle": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_timepiece_toggle"
+    ]
+  },
+  "timepiece_toggle_off": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_timepiece_toggle_off1",
+      "wkartifacts:item_artifact_timepiece_toggle_off2",
+      "wkartifacts:item_artifact_timepiece_toggle_off3"
+    ]
+  },
+  "eva_glove_activate": {
+    "sounds": [
+      "wkartifacts:item_artifact_eva_glove_activate"
+    ]
+  },
+  "eva_glove_deactivate": {
+    "sounds": [
+      "wkartifacts:item_artifact_eva_glove_deactivate"
+    ]
+  },
+  "eva_glove_lowcharge": {
+    "sounds": [
+      "wkartifacts:item_artifact_eva_glove_lowcharge"
+    ]
+  },
+  "eva_glove_recharged": {
+    "sounds": [
+      "wkartifacts:item_artifact_eva_glove_recharged"
+    ]
+  },
+  "remote_activate": {
+    "sounds": [
+      "wkartifacts:item_artifact_remote_activate"
+    ]
+  },
+  "remote_recharge": {
+    "sounds": [
+      "wkartifacts:item_artifact_remote_recharge"
+    ]
+  },
+  "remote_active_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_remote_active_loop"]
+  },
+  "remote_node_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_remote_node_loop"]
+  },
+  "remote_empty": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_remote_empty"]
+  },
+  "remote_rebar_throw": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_remote_rebar1",
+      "wkartifacts:item_artifact_remote_rebar2",
+      "wkartifacts:item_artifact_remote_rebar3"
+    ]
+  },
+  "cleaver_hit": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_cleaver_hit1",
+      "wkartifacts:item_artifact_cleaver_hit2",
+      "wkartifacts:item_artifact_cleaver_hit3",
+      "wkartifacts:item_artifact_cleaver_hit4",
+      "wkartifacts:item_artifact_cleaver_hit5"
+    ]
+  },
+  "cleaver_lasthit": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_cleaver_lasthit1"]
+  },
+  "cleaver_meat_eat": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_cleaver_meat_eat"]
+  },
+  "cleaver_proc": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_cleaver_proc"]
+  },
+  "cleaver_swing": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_cleaver_swing1",
+      "wkartifacts:item_artifact_cleaver_swing2",
+      "wkartifacts:item_artifact_cleaver_swing3",
+      "wkartifacts:item_artifact_cleaver_swing4"
+    ]
+  },
+  "tether_strain_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_tether_strain_loop"]
+  },
+  "tether_breakoff": {
+  "category": "players",
+  "sounds": ["wkartifacts:item_artifact_tether_breakoff"]
+  },
+  "tether_hook": {
+  "category": "players",
+  "sounds": ["wkartifacts:item_artifact_tether_hook"]
+  },
+  "rapier_charge_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_artifact_rapier_charge_loop"]
+  },
+  "rapier_chargedash": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_rapier_chargedash1",
+      "wkartifacts:item_artifact_rapier_chargedash2",
+      "wkartifacts:item_artifact_rapier_chargedash3",
+      "wkartifacts:item_artifact_rapier_chargedash4"
+    ]
+  },
+  "rapier_pogo": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_rapier_pogo1",
+      "wkartifacts:item_artifact_rapier_pogo2",
+      "wkartifacts:item_artifact_rapier_pogo3"
+    ]
+  },
+  "rapier_swing": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_artifact_rapier_swing1",
+      "wkartifacts:item_artifact_rapier_swing2",
+      "wkartifacts:item_artifact_rapier_swing3",
+      "wkartifacts:item_artifact_rapier_swing4"
+    ]
+  },
+  "blink_eye_use": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_blink_eye_use"]
+  },
+  "blink_eye_start": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_blink_eye_start1",
+      "wkartifacts:item_blink_eye_start2"
+    ]
+  },
+  "blink_eye_destroy": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_blink_eye_destroy"]
+  },
+  "blink_eye_loop": {
+    "category": "players",
+    "sounds": ["wkartifacts:item_blink_eye_loop"]
+  },
+  "food_can_eat": {
+    "category": "players",
+    "sounds": [
+      "wkartifacts:item_food_can_eat1",
+      "wkartifacts:item_food_can_eat2",
+      "wkartifacts:item_food_can_eat3"
+    ]
+  },
+  "pcr_portal": {
+      "category": "blocks",
+      "sounds": [
+        "wkartifacts:block_pcr_portal_open1",
+        "wkartifacts:block_pcr_portal_open2",
+        "wkartifacts:block_pcr_portal_open3",
+        "wkartifacts:block_pcr_portal_open4"
+      ]
+  },
+  "pcr_breakdown": {
+    "category": "blocks",
+    "sounds": ["wkartifacts:block_pcr_breakdown"]
+  },
+  "pcr_discharge": {
+    "category": "blocks",
+    "sounds": [
+      "wkartifacts:block_pcr_discharge1",
+      "wkartifacts:block_pcr_discharge2",
+      "wkartifacts:block_pcr_discharge3"
+    ]
+  },
+  "pcr_error": {
+    "category": "blocks",
+    "sounds": ["wkartifacts:block_pcr_error"]
+  },
+  "pcr_portal_loop": {
+    "category": "blocks",
+    "sounds": ["wkartifacts:block_pcr_portal_var1_loop"]
+  },
+  "pcr_monolith_portal_loop": {
+    "category": "blocks",
+    "sounds": ["wkartifacts:block_pcr_portal_var2_loop"]
+  },
+  "periphery_delta_loop": {
+    "category": "ambient",
+    "sounds": [{ "name": "wkartifacts:periphery_delta_loop", "stream": true }]
+  },
+  "periphery_rho_loop": {
+    "category": "ambient",
+    "sounds": [
+      {"name": "wkartifacts:periphery_rho_loop1", "stream": true},
+      {"name": "wkartifacts:periphery_rho_loop2", "stream": true},
+      {"name": "wkartifacts:periphery_rho_loop3", "stream": true},
+      {"name": "wkartifacts:periphery_rho_loop4", "stream": true}
+    ]
+  },
+  "rho_altar_activate": {
+    "category": "blocks",
+    "sounds": [
+      "wkartifacts:block_rho_altar_activate1",
+      "wkartifacts:block_rho_altar_activate2",
+      "wkartifacts:block_rho_altar_activate3"
+    ]
+  },
+  "rho_altar_consume": {
+    "category": "blocks",
+    "sounds": [
+      "wkartifacts:block_rho_altar_consume1",
+      "wkartifacts:block_rho_altar_consume2",
+      "wkartifacts:block_rho_altar_consume3",
+      "wkartifacts:block_rho_altar_consume4",
+      "wkartifacts:block_rho_altar_consume5",
+      "wkartifacts:block_rho_altar_consume6",
+      "wkartifacts:block_rho_altar_consume7",
+      "wkartifacts:block_rho_altar_consume8"
+    ]
+  },
+  "blessing_double_jump": {
+    "category": "players",
+    "sounds": ["wkartifacts:blessing_double_jump"]
+  },
+  "blessing_double_jump_charge": {
+    "category": "players",
+    "sounds": ["wkartifacts:blessing_double_jump_charge"]
+  },
+  "blessing_judgement_activate": {
+    "category": "players",
+    "sounds": ["wkartifacts:blessing_judgement_activate"]
+  },
+  "blessing_judgement_flap": {
+    "category": "players",
+    "sounds": ["wkartifacts:blessing_judgement_flap"]
+  },
+  "damage_non_axial": {
+    "category": "players",
+    "sounds": ["wkartifacts:damage_non_axial"]
+  },
+  "comp_keypress": {
+    "category": "players",
+    "sounds": ["wkartifacts:comp_keypress"]
+  },
+  "comp_startup": {
+    "category": "players",
+    "sounds": ["wkartifacts:comp_startup"]
+  },
+  "silent": {
+    "sounds": ["wkartifacts:silent"]
+  }
+}
