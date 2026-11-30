@@ -1,0 +1,19 @@
+{
+  "targets": [
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "wkartifacts:timepiece",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "auxtargets": []
+    },
+    {
+      "name": "blit",
+      "intarget": "swap",
+      "outtarget": "minecraft:main",
+      "auxtargets": []
+    }
+  ]
+}
