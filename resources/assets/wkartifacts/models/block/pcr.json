@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "wkartifacts:block/pcr_side",
+    "north": "wkartifacts:block/pcr_front_anim",
+    "south": "wkartifacts:block/pcr_back",
+    "east":  "wkartifacts:block/pcr_side",
+    "west":  "wkartifacts:block/pcr_side",
+    "up":    "wkartifacts:block/pcr_side",
+    "down":  "wkartifacts:block/pcr_side"
+  }
+}

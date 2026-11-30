@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "wkartifacts:block/glyph_canvas" },
+    "facing=south": { "model": "wkartifacts:block/glyph_canvas", "y": 180 },
+    "facing=west":  { "model": "wkartifacts:block/glyph_canvas", "y": 270 },
+    "facing=east":  { "model": "wkartifacts:block/glyph_canvas", "y": 90 }
+  }
+}

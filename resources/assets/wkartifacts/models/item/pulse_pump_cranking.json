@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "wkartifacts:item/pulse_pump_cranking",
+    "layer1": "wkartifacts:item/pulse_pump_gauge"
+  }
+}

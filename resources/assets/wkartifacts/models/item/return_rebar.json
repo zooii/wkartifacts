@@ -1,0 +1,121 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "wkartifacts:item/return_rebar",
+		"particle": "wkartifacts:item/return_rebar"
+	},
+	"elements": [
+		{
+			"name": "main",
+			"from": [7.5, -7, 7.5],
+			"to": [8.5, 24, 8.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 3, 7]},
+			"faces": {
+				"north": {"uv": [3, 0, 4.5, 13], "texture": "#0"},
+				"east": {"uv": [4.5, 0, 6, 13], "texture": "#0"},
+				"south": {"uv": [6, 0, 7.5, 13], "texture": "#0"},
+				"west": {"uv": [7.5, 0, 9, 13], "texture": "#0"},
+				"up": {"uv": [10.5, 1.5, 9, 0], "texture": "#0"},
+				"down": {"uv": [10.5, 1.5, 9, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "tipstrut",
+			"from": [7.25, 19, 7.25],
+			"to": [8.75, 22, 8.75],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 20.5, 8]},
+			"faces": {
+				"north": {"uv": [14.125, 6.95, 15.875, 9.95], "texture": "#0"},
+				"east": {"uv": [12.125, 3.95, 13.875, 6.95], "texture": "#0"},
+				"south": {"uv": [14.125, 3.95, 15.875, 6.95], "texture": "#0"},
+				"west": {"uv": [12.175, 6.95, 13.925, 9.95], "texture": "#0"},
+				"up": {"uv": [14, 0, 15.75, 1.75], "texture": "#0"},
+				"down": {"uv": [14, 1.95, 15.75, 3.7], "texture": "#0"}
+			}
+		},
+		{
+			"name": "point",
+			"from": [7.75, 24, 7.75],
+			"to": [8.25, 25.5, 8.25],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 26, 8]},
+			"faces": {
+				"north": {"uv": [14.375, 12.5, 15.625, 14.75], "texture": "#0"},
+				"east": {"uv": [12.375, 10, 13.625, 12.25], "texture": "#0"},
+				"south": {"uv": [14.375, 10, 15.625, 12.25], "texture": "#0"},
+				"west": {"uv": [12.425, 12.5, 13.675, 14.75], "texture": "#0"},
+				"up": {"uv": [14.25, 0.3, 15.5, 1.55], "texture": "#0"},
+				"down": {"uv": [14.25, 2.25, 15.5, 3.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "tipwidest",
+			"from": [7, 19.8, 7],
+			"to": [9, 20.9, 9],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 21.5, 8]},
+			"faces": {
+				"north": {"uv": [6, 14.55, 8, 15.6], "texture": "#0"},
+				"east": {"uv": [8.075, 14.55, 9.925, 15.6], "texture": "#0"},
+				"south": {"uv": [10, 14.55, 12, 15.6], "texture": "#0"},
+				"west": {"uv": [8.125, 14.55, 9.975, 15.6], "texture": "#0"},
+				"up": {"uv": [10.875, 0, 12.875, 1.85], "texture": "#0"},
+				"down": {"uv": [10.875, 1.95, 12.875, 3.8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "backfin",
+			"from": [7, -7.75, 7.65],
+			"to": [7.5, -6, 8.35],
+			"rotation": {"angle": 0, "axis": "x", "origin": [7.75, -6.75, 8]},
+			"faces": {
+				"north": {"uv": [0, 1.25, 0.25, 2], "texture": "#0"},
+				"east": {"uv": [0.5, 1.25, 0.75, 2], "texture": "#0"},
+				"south": {"uv": [0, 0.375, 0.25, 1.125], "texture": "#0"},
+				"west": {"uv": [0.55, 0.375, 0.8, 1.125], "texture": "#0"},
+				"up": {"uv": [0, 2.425, 0.75, 3.175], "texture": "#0"},
+				"down": {"uv": [0, 3.375, 0.75, 4.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "backfin",
+			"from": [8.5, -7.75, 7.65],
+			"to": [9, -6, 8.35],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8.25, -6.75, 8]},
+			"faces": {
+				"north": {"uv": [0, 1.25, 0.25, 2], "texture": "#0"},
+				"east": {"uv": [0.5, 1.25, 0.75, 2], "texture": "#0"},
+				"south": {"uv": [0, 0.375, 0.25, 1.125], "texture": "#0"},
+				"west": {"uv": [0.55, 0.375, 0.8, 1.125], "texture": "#0"},
+				"up": {"uv": [0, 2.425, 0.75, 3.175], "texture": "#0"},
+				"down": {"uv": [0, 3.375, 0.75, 4.125], "texture": "#0"}
+			}
+		}
+	],
+	"overrides": [
+		{"predicate": {"wkartifacts:return_rebar_using": 1}, "model": "wkartifacts:item/return_rebar_flipped"}
+	],
+	"display": {
+		"firstperson_righthand": {
+			"rotation": [-9, 12, 0],
+			"translation": [3.25, -4, -1.75]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-9, 12, 0],
+			"translation": [3.25, -4, -1.75]
+		},
+		"ground": {
+			"rotation": [80, 90, 0],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"gui": {
+			"rotation": [11, 43, 51],
+			"translation": [0.5, -0.25, 0],
+			"scale": [0.71, 0.71, 0.71]
+		},
+		"fixed": {
+			"translation": [0, -1.75, 0],
+			"scale": [0.66, 0.66, 0.66]
+		}
+	}
+}

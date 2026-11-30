@@ -1,0 +1,45 @@
+{
+  "format_version": "1.9.0",
+  "credit": "Made with Blockbench",
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "wkartifacts:item/note"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, -90, 25],
+      "translation": [1.13, 3.2, 1.13],
+      "scale": [0.5, 0.5, 0.2]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 90, -25],
+      "translation": [1.13, 3.2, 1.13],
+      "scale": [0.5, 0.5, 0.2]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 135, -5],
+      "translation": [0, 2, 0],
+      "scale": [0.5, 0.5, 0.2]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 135, -5],
+      "translation": [0, 2, 0],
+      "scale": [0.5, 0.5, 0.2]
+    },
+    "ground": {
+      "translation": [0, 2, 0],
+      "scale": [0.5, 0.5, 0.2]
+    },
+    "fixed": {
+      "scale": [0.5, 0.5, 0.2]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "wkartifacts:written": 1.0
+      },
+      "model": "wkartifacts:item/note_written"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "wkartifacts:item/pulse_pump_base",
+        "layer1": "wkartifacts:item/pulse_pump_gauge"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "wkartifacts:cranking": 1.0
+            },
+            "model": "wkartifacts:item/pulse_pump_cranking"
+        }
+    ]
+}
