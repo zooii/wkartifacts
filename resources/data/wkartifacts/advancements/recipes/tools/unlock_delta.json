@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "wkartifacts:remote",
+      "wkartifacts:rapier",
+      "wkartifacts:glove",
+      "wkartifacts:timepiece",
+      "wkartifacts:tether",
+      "wkartifacts:blink_eye"
+    ]
+  },
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:ersatz_matter" ] } ] }
+    }
+  },
+  "requirements": [
+    ["has_material"]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " IC",
+    " II",
+    "  S"
+  ],
+  "key": {
+    "C": { "item": "wkartifacts:sacrificial_due"},
+    "I": { "item": "minecraft:iron_ingot"},
+    "S": { "item": "minecraft:stick"}
+  },
+  "result": {
+    "item": "wkartifacts:cleaver",
+    "count": 1
+  }
+}

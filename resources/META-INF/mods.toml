@@ -1,0 +1,30 @@
+modLoader="javafml" #mandatory
+loaderVersion="${loader_version_range}" #mandatory This is typically bumped every Minecraft version by Forge.
+license="${mod_license}"
+[[mods]] #mandatory
+modId="wkartifacts" #mandatory
+version="1.1.0Theta" #mandatory
+displayName="White Knuckle Artifacts" #mandatory
+logoFile="modthumbnail.png"
+authors="Zooi"
+description='''${mod_description}'''
+[[dependencies.wkartifacts]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.wkartifacts]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.wkartifacts]]
+    modId="customglint_api"
+    mandatory=false
+    versionRange="[1.7.0,)"
+    ordering="BEFORE"
+    side="CLIENT"
+#[features.${mod_id}]
+#openGLVersion="[3.2,)"

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LWL",
+    "LAL",
+    "LLL"
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "L": { "item": "minecraft:leather" },
+    "W": { "item": "minecraft:white_dye" }
+  },
+  "result": {
+    "item": "wkartifacts:chalk",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "wkartifacts:food_can"
+    ]
+  },
+  "criteria": {
+    "has_can_food_tag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "tag": "wkartifacts:can_foods" } ] }
+    },
+    "has_nugget": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:iron_nugget" ] } ] }
+    },
+    "has_food_can": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:food_can" ] } ] }
+    }
+  },
+  "requirements": [
+    [
+      "has_can_food_tag",
+      "has_nugget",
+      "has_food_can"
+    ]
+  ]
+}

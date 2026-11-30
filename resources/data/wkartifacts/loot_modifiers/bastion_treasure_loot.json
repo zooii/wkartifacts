@@ -1,0 +1,10 @@
+{
+  "type": "wkartifacts:add_table",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/bastion_treasure"
+    }
+  ],
+  "table": "wkartifacts:chests/strange_disk_loot"
+}

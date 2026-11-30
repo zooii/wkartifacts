@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "wkartifacts:return_rebar",
+      "wkartifacts:cleaver",
+      "wkartifacts:sledgehammer",
+      "wkartifacts:translocator"
+    ]
+  },
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:sacrificial_due" ] } ] }
+    }
+  },
+  "requirements": [
+    ["has_material"]
+  ]
+}

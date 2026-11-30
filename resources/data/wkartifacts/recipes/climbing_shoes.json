@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "wkartifacts:strange_disk" },
+    { "item": "minecraft:leather_boots" }
+  ],
+  "result": {
+    "item": "wkartifacts:climbing_shoes",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IDI",
+    " I "
+  ],
+  "key": {
+    "D": { "item": "wkartifacts:dark_matter" },
+    "I": { "item": "minecraft:iron_ingot"}
+  },
+  "result": {
+    "item": "wkartifacts:absence",
+    "count": 1
+  }
+}

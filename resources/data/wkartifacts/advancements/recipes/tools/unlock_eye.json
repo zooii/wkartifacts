@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "wkartifacts:translocator"
+    ]
+  },
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:blink_eye" ] } ] }
+    }
+  },
+  "requirements": [
+    ["has_material"]
+  ]
+}

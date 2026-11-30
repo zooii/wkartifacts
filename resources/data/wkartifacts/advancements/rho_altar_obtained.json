@@ -1,0 +1,26 @@
+{
+  "parent": "wkartifacts:root",
+  "display": {
+    "icon": {
+      "item": "wkartifacts:rho_altar"
+    },
+    "title": {
+      "text": "HUNGER?"
+    },
+    "description": {
+      "text": "Obtain the Rho Altar"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "obtain_rho_altar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": ["wkartifacts:rho_altar"]}]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IBI",
+    "IEI",
+    " R "
+  ],
+  "key": {
+    "E": { "item": "minecraft:diamond" },
+    "B": { "item": "wkartifacts:blink_eye" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "item": "wkartifacts:translocator",
+    "count": 1
+  }
+}

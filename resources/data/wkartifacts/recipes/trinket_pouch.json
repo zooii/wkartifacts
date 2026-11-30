@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "LAL",
+    "LLL"
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "L": { "item": "minecraft:leather" },
+    "S": { "item": "minecraft:string" }
+  },
+  "result": {
+    "item": "wkartifacts:trinket_pouch",
+    "count": 1
+  }
+}

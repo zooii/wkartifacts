@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "tag": "wkartifacts:eye_ingredients" },
+    { "item": "wkartifacts:ersatz_matter" }
+  ],
+  "result": {
+    "item": "wkartifacts:blink_eye",
+    "count": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_redstone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:redstone"]}]}
+    },
+    "has_comparator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:comparator"]}]}
+    },
+    "has_repeater": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:repeater"]}]}
+    },
+    "has_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:quartz"]}]}
+    },
+    "has_cc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["wkartifacts:complex_circuit"]}]}
+    }
+  },
+  "requirements": [
+    [
+      "has_redstone",
+      "has_cc",
+      "has_comparator",
+      "has_repeater",
+      "has_quartz"
+    ]
+  ],
+  "rewards": {
+    "recipes": ["wkartifacts:complex_circuit"]
+  }
+}

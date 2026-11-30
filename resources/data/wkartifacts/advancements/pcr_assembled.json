@@ -1,0 +1,23 @@
+{
+  "parent": "wkartifacts:root",
+  "display": {
+    "icon": {
+      "item": "wkartifacts:pcr"
+    },
+    "title": {
+      "text": "Frame Dragging"
+    },
+    "description": {
+      "text": "Complete the PCR assembly multiblock. Opens portals to peripheries!! Go explore already!!!!"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "complete_pcr": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "RBR",
+    "OOO"
+  ],
+  "key": {
+    "O": { "item": "minecraft:crying_obsidian"},
+    "R": { "item": "minecraft:redstone"},
+    "B": { "item": "minecraft:bone"}
+  },
+  "result": {
+    "item": "wkartifacts:rho_altar",
+    "count": 1
+  }
+}

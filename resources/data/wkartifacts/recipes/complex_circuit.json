@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RCR",
+    "QSQ"
+  ],
+  "key": {
+    "R": {"item": "minecraft:redstone"},
+    "C": {"item": "minecraft:comparator"},
+    "S": {"item": "minecraft:repeater"},
+    "Q": {"item": "minecraft:quartz"}
+  },
+  "result": {
+    "item": "wkartifacts:complex_circuit",
+    "count": 1
+  }
+}

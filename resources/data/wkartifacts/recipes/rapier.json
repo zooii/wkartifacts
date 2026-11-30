@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "A",
+    "I"
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:ersatz_matter" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "wkartifacts:rapier",
+    "count": 1
+  }
+}

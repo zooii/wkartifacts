@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E E",
+    "IAI",
+    "III"
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "E": { "item": "minecraft:spider_eye" },
+    "I": { "item": "minecraft:gold_nugget" }
+  },
+  "result": {
+    "item": "wkartifacts:calming_buddy",
+    "count": 1
+  }
+}

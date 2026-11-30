@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "OAO",
+    " R "
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "E": { "item": "minecraft:fermented_spider_eye" },
+    "O": { "item": "minecraft:obsidian" },
+    "R": { "item": "minecraft:diamond" }
+  },
+  "result": {
+    "item": "wkartifacts:mass_damper",
+    "count": 1
+  }
+}

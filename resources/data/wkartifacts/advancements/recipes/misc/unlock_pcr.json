@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "wkartifacts:pcr"
+    ]
+  },
+  "criteria": {
+    "has_pcr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:pcr" ] } ] }
+    },
+    "has_iron_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:iron_block" ] } ] }
+    },
+    "has_iron_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:iron_ingot" ] } ] }
+    },
+    "has_polished_deepslate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:polished_deepslate" ] } ] }
+    },
+    "has_deepslate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:deepslate" ] } ] }
+    },
+    "has_cobbled_deepslate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:cobbled_deepslate" ] } ] }
+    },
+    "has_circuit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:complex_circuit" ] } ] }
+    },
+    "has_button": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "tag": "minecraft:buttons" } ] }
+    }
+  },
+  "requirements": [
+    [
+      "has_pcr",
+      "has_iron_block",
+      "has_iron_ingot",
+      "has_polished_deepslate",
+      "has_deepslate",
+      "has_cobbled_deepslate",
+      "has_circuit",
+      "has_button"
+    ]
+  ]
+}

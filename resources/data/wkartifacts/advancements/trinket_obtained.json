@@ -1,0 +1,180 @@
+{
+  "parent": "wkartifacts:strange_disk",
+  "display": {
+    "icon": {
+      "item": "wkartifacts:helmet"
+    },
+    "title": {
+      "text": "Unnatural Empowerments"
+    },
+    "description": {
+      "text": "Obtain any trinket"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "obtain_the_beta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:the_beta"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_calming_buddy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:calming_buddy"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_carabiner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:carabiner"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_chalk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:chalk"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_employee_id": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:employee_id"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_head_lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:head_lamp"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_mass_damper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:mass_damper"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_moon_rocks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:moon_rocks"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_trinket_gold_nugget": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:trinket_gold_nugget"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_trinket_pouch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+             "wkartifacts:trinket_pouch"
+            ]
+          }
+        ]
+      }
+    },
+    "obtain_yearning_photo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:yearning_photo"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtain_the_beta",
+      "obtain_calming_buddy",
+      "obtain_carabiner",
+      "obtain_chalk",
+      "obtain_employee_id",
+      "obtain_head_lamp",
+      "obtain_helmet",
+      "obtain_mass_damper",
+      "obtain_moon_rocks",
+      "obtain_trinket_gold_nugget",
+      "obtain_trinket_pouch",
+      "obtain_yearning_photo"
+    ]
+  ]
+}

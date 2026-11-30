@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "GAG",
+    "GGG"
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "G": { "item": "minecraft:glass" }
+  },
+  "result": {
+    "item": "wkartifacts:moon_rocks",
+    "count": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "wkartifacts:pcr_assembled",
+  "display": {
+    "icon": {
+      "item": "wkartifacts:dark_matter"
+    },
+    "title": {
+      "text": "Nothing is there"
+    },
+    "description": {
+      "text": "Obtain Dark Matter"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "obtain_dark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:dark_matter"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

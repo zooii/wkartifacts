@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " II",
+    "IAI",
+    "II "
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "wkartifacts:carabiner",
+    "count": 1
+  }
+}

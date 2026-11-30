@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CI",
+    " AI",
+    "   "
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "C": { "item": "minecraft:compass" },
+    "I": { "item": "minecraft:iron_nugget" }
+  },
+  "result": {
+    "item": "wkartifacts:employee_id",
+    "count": 1
+  }
+}

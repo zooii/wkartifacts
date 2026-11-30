@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "wkartifacts:rebar"
+    ]
+  },
+  "criteria": {
+    "has_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:copper_ingot" ] } ] }
+    },
+    "has_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "minecraft:iron_ingot" ] } ] }
+    },
+    "has_rebar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:rebar" ] } ] }
+    }
+  },
+  "requirements": [
+    [
+      "has_copper",
+      "has_iron",
+      "has_rebar"
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "wkartifacts:the_beta"
+    },
+    "title": {
+      "text": "White Knuckle Artifacts"
+    },
+    "description": {
+      "text": "Venture into peripheries and collect non-baseline-reality physics abiding artifacts!"
+    },
+    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

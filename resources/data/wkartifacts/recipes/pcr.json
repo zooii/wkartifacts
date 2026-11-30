@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IDI",
+    "CCC",
+    "IBI"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_block" },
+    "D": { "item": "minecraft:polished_deepslate" },
+    "C": { "item": "wkartifacts:complex_circuit"},
+    "B": { "tag": "minecraft:buttons"}
+  },
+  "result": {
+    "item": "wkartifacts:pcr",
+    "count": 1
+  }
+}

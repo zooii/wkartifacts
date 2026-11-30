@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IEI",
+    " I ",
+    " I "
+  ],
+  "key": {
+    "E": { "item": "wkartifacts:sacrificial_due" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "wkartifacts:sledgehammer",
+    "count": 1
+  }
+}

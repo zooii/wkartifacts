@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EI ",
+    "ISS",
+    " SS"
+  ],
+  "key": {
+    "E": { "item": "wkartifacts:ersatz_matter"},
+    "I": { "item": "minecraft:iron_ingot" },
+    "S": { "item": "minecraft:string" }
+  },
+  "result": {
+    "item": "wkartifacts:tether",
+    "count": 1
+  }
+}

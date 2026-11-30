@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "LEL",
+    "LLL"
+  ],
+  "key": {
+    "E": { "item": "wkartifacts:ersatz_matter"},
+    "L": { "item": "minecraft:leather"}
+  },
+  "result": {
+    "item": "wkartifacts:glove",
+    "count": 1
+  }
+}

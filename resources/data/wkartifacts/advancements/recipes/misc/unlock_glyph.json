@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:item_frame"]}]}
+    },
+    "has_ender_pearl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:ender_pearl"]}]}
+    },
+    "has_glyph_canvas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["wkartifacts:glyph_canvas"]}]}}
+  },
+  "requirements": [
+    [
+      "has_item_frame",
+      "has_ender_pearl",
+      "has_glyph_canvas"
+    ]
+  ],
+  "rewards": {
+    "recipes": ["wkartifacts:glyph_canvas"]
+  }
+}

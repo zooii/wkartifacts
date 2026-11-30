@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IFI",
+    "III"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_nugget" },
+    "F": { "tag":  "wkartifacts:can_foods"}
+  },
+  "result": {
+    "item": "wkartifacts:food_can",
+    "count": 2
+  }
+}

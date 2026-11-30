@@ -1,0 +1,23 @@
+{
+  "parent": "wkartifacts:pcr_assembled",
+  "display": {
+    "icon": {
+      "item": "wkartifacts:sacrificial_due"
+    },
+    "title": {
+      "text": "A WISH GRANTED"
+    },
+    "description": {
+      "text": "Beat a Rho challenge."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "complete_rho_c": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

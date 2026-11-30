@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "wkartifacts:blessing_needles",
+    "wkartifacts:blessing_paranoia",
+    "wkartifacts:blessing_terror",
+    "wkartifacts:blessing_overwhelmed",
+    "wkartifacts:blessing_judgement"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "wkartifacts:the_beta",
+      "wkartifacts:calming_buddy",
+      "wkartifacts:carabiner",
+      "wkartifacts:chalk",
+      "wkartifacts:employee_id",
+      "wkartifacts:head_lamp",
+      "wkartifacts:helmet",
+      "wkartifacts:mass_damper",
+      "wkartifacts:moon_rocks",
+      "wkartifacts:trinket_gold_nugget",
+      "wkartifacts:trinket_pouch",
+      "wkartifacts:yearning_photo"
+    ]
+  },
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "wkartifacts:strange_disk" ] } ] }
+    }
+  },
+  "requirements": [
+      [
+        "has_material"
+      ]
+    ]
+}

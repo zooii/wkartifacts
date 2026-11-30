@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PAP",
+    "PPP"
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "P": { "item": "minecraft:paper" }
+  },
+  "result": {
+    "item": "wkartifacts:yearning_photo",
+    "count": 1
+  }
+}

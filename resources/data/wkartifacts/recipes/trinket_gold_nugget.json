@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "wkartifacts:strange_disk" },
+    { "item": "minecraft:gold_nugget" }
+  ],
+  "result": {
+    "item": "wkartifacts:trinket_gold_nugget",
+    "count": 1
+  }
+}

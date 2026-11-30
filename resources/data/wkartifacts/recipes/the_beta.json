@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ICI",
+    "IAI",
+    "IRI"
+  ],
+  "key": {
+    "A": { "item": "wkartifacts:strange_disk" },
+    "C": { "item": "minecraft:compass" },
+    "I": { "item": "minecraft:copper_ingot" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "item": "wkartifacts:the_beta",
+    "count": 1
+  }
+}

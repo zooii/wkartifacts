@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ender_eye",
+    "minecraft:spider_eye",
+    "minecraft:fermented_spider_eye"
+  ]
+}

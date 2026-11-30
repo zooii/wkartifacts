@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_paper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:paper"]}]}
+    },
+    "has_note": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["wkartifacts:note"]}]}}
+  },
+  "requirements": [
+    [
+      "has_paper",
+      "has_note"
+    ]
+  ],
+  "rewards": {
+    "recipes": ["wkartifacts:note"]
+  }
+}
