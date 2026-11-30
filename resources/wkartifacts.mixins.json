@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.zooi.wkartifacts.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "wkartifacts.refmap.json",
+  "mixins": [
+    "AnvilMenuMixin",
+    "ItemCombinerMenuAccessor",
+    "AnvilMenuAccessor",
+    "MerchantResultSlotMixin"
+  ],
+  "client": [
+    "LocalPlayerMixin"
+  ],
+  "server": []
+}
