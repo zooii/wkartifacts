@@ -97,5 +97,13 @@ public class NetworkHandler {
                 SledgeFractureSyncPacket::new,
                 SledgeFractureSyncPacket::handle
         );
+        INSTANCE.registerMessage(
+                packetId++,
+                S2CAbsencePhasePacket.class,
+                S2CAbsencePhasePacket::encode,
+                S2CAbsencePhasePacket::new,
+                S2CAbsencePhasePacket::handle
+        );
+
     }
 }

@@ -273,6 +273,9 @@
       "wkartifacts:item_artifact_rapier_swing4"
     ]
   },
+  "absence_phase": {
+    "sounds": [ { "name": "wkartifacts:item_artifact_absence_phase", "stream": true } ]
+  },
   "blink_eye_use": {
     "category": "players",
     "sounds": ["wkartifacts:item_blink_eye_use"]

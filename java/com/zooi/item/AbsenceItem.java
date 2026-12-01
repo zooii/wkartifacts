@@ -1,5 +1,6 @@
 package com.zooi.wkartifacts.item;
 import com.zooi.wkartifacts.WKArtifacts;
+import com.zooi.wkartifacts.event.AbsencePhaseEvents;
 import com.zooi.wkartifacts.event.PeripheryEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -108,6 +109,17 @@ public class AbsenceItem extends Item {
             }
             return InteractionResultHolder.fail(stack);
         }
+        if (player.isCrouching()) {
+            if (player.getCooldowns().isOnCooldown(this)) {
+                return InteractionResultHolder.fail(stack);
+            }
+
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                AbsencePhaseEvents.activate(serverPlayer, this);
+            }
+
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
     }
@@ -152,11 +164,18 @@ public class AbsenceItem extends Item {
                     {0,4}, {1,5}, {2,6}, {3,7}
             };
             for (int[] edge : edges) {
-                Vec3 p1 = corners[edge[0]];
-                Vec3 p2 = corners[edge[1]];
-                for (float t = 0; t <= 1.0f; t += 0.33f) {
-                    Vec3 linePoint = p1.lerp(p2, t);
-                    level.addParticle(ParticleTypes.WITCH, linePoint.x, linePoint.y, linePoint.z, 0, 0, 0);
+                // tiny shake on the ends, a bit more on the joints in between
+                Vec3 p1 = corners[edge[0]].add((level.random.nextDouble() - 0.5) * 0.06, (level.random.nextDouble() - 0.5) * 0.06, (level.random.nextDouble() - 0.5) * 0.06);
+                Vec3 p2 = corners[edge[1]].add((level.random.nextDouble() - 0.5) * 0.06, (level.random.nextDouble() - 0.5) * 0.06, (level.random.nextDouble() - 0.5) * 0.06);
+                int segs = Math.max(1, (int) Math.ceil(p1.distanceTo(p2) / 3.0));
+                Vec3 prev = p1;
+                for (int s = 1; s <= segs; s++) {
+                    Vec3 cur = p1.lerp(p2, s / (double) segs);
+                    if (s < segs) {
+                        cur = cur.add((level.random.nextDouble() - 0.5) * 0.12, (level.random.nextDouble() - 0.5) * 0.12, (level.random.nextDouble() - 0.5) * 0.12);
+                    }
+                    level.addParticle(WKArtifacts.THETA_LINE_PARTICLE.get(), prev.x, prev.y, prev.z, cur.x - prev.x, cur.y - prev.y, cur.z - prev.z);
+                    prev = cur;
                 }
             }
         }
@@ -207,7 +226,7 @@ public class AbsenceItem extends Item {
                     }
                 }
             }
-            serverLevel.sendParticles(WKArtifacts.STAR_PARTICLE.get(),volumeCenter.x, volumeCenter.y, volumeCenter.z,1, 0.0, 0.0, 0.0, 0.0);
+            serverLevel.sendParticles(WKArtifacts.STAR_VOID_PARTICLE.get(),volumeCenter.x, volumeCenter.y, volumeCenter.z,1, 0.0, 0.0, 0.0, 0.0);
             AABB bounds = new AABB(volumeCenter, volumeCenter).inflate(depth);
             List<ItemEntity> droppedItems = level.getEntitiesOfClass(ItemEntity.class, bounds);
             for (ItemEntity item : droppedItems) {
@@ -247,7 +266,7 @@ public class AbsenceItem extends Item {
                 player.hurtMarked = true;
                 player.hasImpulse = true;
             }
-            int cooldownTicks = (int) Mth.lerp(chargeProgress, 30.0f, 500.0f);
+            int cooldownTicks = (int) Mth.lerp(chargeProgress, 30.0f, 400.0f);
             player.getCooldowns().addCooldown(this, cooldownTicks);
         } else {
             float chargeProgress = Mth.clamp(chargeTicks / 60.0F, 0.0F, 1.0F);

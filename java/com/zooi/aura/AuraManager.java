@@ -26,6 +26,7 @@ public class AuraManager {
     public static final int BIT_RHO = 2;
     public static final int BIT_THETA = 4;
     public static final int BIT_SCISSORS = 8;
+    public static final int BIT_PHASED = 16;
     // ======================= TUNING =======================
     // How many DIFFERENT artifacts of a periphery it takes to get its aura
     private static final int DELTA_REQUIRED = 3;
@@ -61,11 +62,17 @@ public class AuraManager {
     /** Which auras this player currently qualifies for, as a bitmask. */
     public static int computeBits(Player player) {
         int bits = 0;
+        if (com.zooi.wkartifacts.event.AbsencePhaseEvents.isPhased(player)) return BIT_PHASED;
         if (countOwned(player, WKArtifacts.DELTA_ARTIFACTS) >= DELTA_REQUIRED) bits |= BIT_DELTA;
         if (countOwned(player, WKArtifacts.RHO_ARTIFACTS) >= RHO_REQUIRED) bits |= BIT_RHO;
         if (countOwned(player, WKArtifacts.THETA_ARTIFACTS) >= THETA_REQUIRED) bits |= BIT_THETA;
         if (hasFloatingScissors(player)) bits |= BIT_SCISSORS;
         return bits;
+    }
+    public static void sync(ServerPlayer player) {
+        int bits = computeBits(player);
+        LAST_SENT.put(player.getUUID(), bits);
+        NetworkHandler.INSTANCE.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new AuraSyncPacket(player.getId(), bits));
     }
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -74,8 +81,7 @@ public class AuraManager {
         int bits = computeBits(player);
         Integer last = LAST_SENT.get(player.getUUID());
         if (last == null || last.intValue() != bits || player.tickCount % 100 == 0) {
-            LAST_SENT.put(player.getUUID(), bits);
-            NetworkHandler.INSTANCE.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new AuraSyncPacket(player.getId(), bits));
+            sync(player);
         }
     }
     @SubscribeEvent
