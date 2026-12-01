@@ -128,12 +128,8 @@ public class PCRPortalBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return (lbl, pos, st, be) -> {
-            if (be instanceof PCRPortalBlockEntity portal) {
-                if (lbl.isClientSide()) {
-                    PCRPortalBlockEntity.clientTick(lbl, pos, st, portal);
-                } else {
-                    PCRPortalBlockEntity.serverTick(lbl, pos, st, portal);
-                }
+            if (be instanceof PCRPortalBlockEntity portal && !lbl.isClientSide()) {
+                PCRPortalBlockEntity.serverTick(lbl, pos, st, portal);
             }
         };
     }

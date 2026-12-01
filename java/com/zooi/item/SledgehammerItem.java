@@ -3,6 +3,7 @@ import com.zooi.wkartifacts.WKArtifacts;
 import com.zooi.wkartifacts.artifact.FractureManager;
 import com.zooi.wkartifacts.event.PeripheryEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -47,10 +48,10 @@ public class SledgehammerItem extends SwordItem {
     private static final float[] SLAM_KNOCKBACK = {0.5f, 0.9f, 1.4f};
     private static final double[] SLAM_RECOIL = {1.2, 2.0, 3.4};          // how hard the slam kicks you away from where you look
     private static final int[] SLAM_COOLDOWN = {6, 14, 20};
-    private static final int SLAM_HIT_DELAY_TICKS = 4;
+    private static final int SLAM_HIT_DELAY_TICKS = 5;
     private static final double SLAM_REACH = 3.5;
-    private static final float POUND_PITCH = 55.0f;                       // looking down at least this far while falling = no fall damage
-    private static final int FLING_NO_FALL_TICKS = 30;                    // same "WKA_NFTicks" grace the spear uses
+    private static final float POUND_PITCH = 70.0f;
+    private static final int FLING_NO_FALL_TICKS = 30;
     // ======================= TUNING: fracture (crouch, hold right-click) =======================
     public static final int FRACTURE_FULL_TICKS = 50;
     private static final int[] FRACTURE_TIER_TICKS = {10, 24, FRACTURE_FULL_TICKS};
@@ -61,9 +62,9 @@ public class SledgehammerItem extends SwordItem {
     private static final java.util.Map<java.util.UUID, PendingSlam> PENDING_SLAMS = new java.util.HashMap<>();
     private record PendingSlam(
             net.minecraft.resources.ResourceKey<Level> dimension,
-            long executeGameTime,
+            long startGameTime,
+            long expireGameTime,
             int tier,
-            Vec3 impact,
             Vec3 lookSnapshot,
             boolean wasFallingPound,
             boolean wasOnGround
@@ -177,10 +178,11 @@ public class SledgehammerItem extends SwordItem {
             }
             if (level instanceof ServerLevel serverLevel) {
                 PendingSlam pending = PENDING_SLAMS.get(p.getUUID());
-                if (pending != null && serverLevel.getGameTime() >= pending.executeGameTime()) {
-                    PENDING_SLAMS.remove(p.getUUID());
-                    if (serverLevel.dimension().equals(pending.dimension())) {
-                        executeSlamImpact(serverLevel, p, pending);
+                if (pending != null) {
+                    if (!serverLevel.dimension().equals(pending.dimension()) || !selected) {
+                        PENDING_SLAMS.remove(p.getUUID());
+                    } else {
+                        tickActiveSlam(serverLevel, p, pending);
                     }
                 }
             }
@@ -258,64 +260,81 @@ public class SledgehammerItem extends SwordItem {
     }
 
     // ------------------------------------------------------------------ slam
-
     private void doSlam(ServerLevel level, ServerPlayer player, int ticks) {
         int tier = tierOf(ticks, SLAM_TIER_TICKS);
         if (tier < 0) {
-            player.getCooldowns().addCooldown(this, 2); // let go too early: nothing happens
+            player.getCooldowns().addCooldown(this, 2);
             return;
         }
 
-        // Where does it land? Require a solid block hit or ground beneath the target point
-        Vec3 eye = player.getEyePosition();
         Vec3 look = player.getLookAngle();
-        BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(SLAM_REACH + 0.5)),
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-
-        Vec3 impact;
-        boolean ground;
-        if (hit.getType() == HitResult.Type.BLOCK) {
-            impact = hit.getLocation();
-            ground = true;
-        } else {
-            Vec3 flat = new Vec3(look.x, 0.0, look.z);
-            flat = flat.lengthSqr() > 1.0E-4 ? flat.normalize() : Vec3.ZERO;
-            Vec3 ahead = eye.add(flat.scale(SLAM_REACH));
-            BlockHitResult down = level.clip(new ClipContext(ahead, ahead.add(0.0, -6.0, 0.0),
-                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-            ground = down.getType() == HitResult.Type.BLOCK;
-            impact = ground ? down.getLocation() : null;
-        }
-
-        sound(level, player.getX(), player.getY(), player.getZ(), WKArtifacts.SLEDGEHAMMER_SWING.get(), 1.0f, 1.0f);
-
-        // Do not allow slamming against mid-air
-        if (!ground) {
-            if (!level.isClientSide) {
-                player.displayClientMessage(Component.literal("§7No ground to slam against."), true);
-            }
-            player.getCooldowns().addCooldown(this, 6);
-            return;
-        }
-
         boolean wasFallingPound = player.fallDistance >= 2.0f && player.getXRot() >= POUND_PITCH;
         boolean wasOnGround = player.onGround();
 
+        sound(level, player.getX(), player.getY(), player.getZ(), WKArtifacts.SLEDGEHAMMER_SWING.get(), 1.0f, 1.0f);
         player.getCooldowns().addCooldown(this, SLAM_COOLDOWN[tier] + SLAM_HIT_DELAY_TICKS);
+
+        // If falling and aiming down, grant grace immediately on swing start so landing mid-swing doesn't kill you
+        if (wasFallingPound && FLING_NO_FALL_TICKS > 0) {
+            player.getPersistentData().putInt("WKA_NFTicks", FLING_NO_FALL_TICKS);
+        }
+
+        long now = level.getGameTime();
         PENDING_SLAMS.put(player.getUUID(), new PendingSlam(
                 level.dimension(),
-                level.getGameTime() + SLAM_HIT_DELAY_TICKS,
+                now,
+                now + SLAM_HIT_DELAY_TICKS,
                 tier,
-                impact,
                 look,
                 wasFallingPound,
                 wasOnGround
         ));
     }
 
-    private void executeSlamImpact(ServerLevel level, ServerPlayer player, PendingSlam slam) {
+    private void tickActiveSlam(ServerLevel level, ServerPlayer player, PendingSlam slam) {
+        long now = level.getGameTime();
+        boolean isFinalTick = now >= slam.expireGameTime();
+
+        // While falling, trigger the instant the swing reaches a surface;
+        // on the ground, wait until the full 5-tick heavy swing finishes (or connect early if falling into a block)
+        boolean canConnectNow = isFinalTick || slam.wasFallingPound() || !player.onGround();
+        if (!canConnectNow) return;
+
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getLookAngle(); // live aim during the swing
+        BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(SLAM_REACH + 0.5)),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+
+        Vec3 impact = null;
+        Vec3 normal = null;
+        if (hit.getType() == HitResult.Type.BLOCK) {
+            Direction hitDir = hit.getDirection();
+            normal = Vec3.atLowerCornerOf(hitDir.getNormal()).normalize();
+            impact = hit.getLocation();
+        } else {
+            Vec3 flat = new Vec3(look.x, 0.0, look.z);
+            flat = flat.lengthSqr() > 1.0E-4 ? flat.normalize() : Vec3.ZERO;
+            Vec3 ahead = eye.add(flat.scale(SLAM_REACH));
+            BlockHitResult down = level.clip(new ClipContext(ahead, ahead.add(0.0, -6.0, 0.0),
+                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+            if (down.getType() == HitResult.Type.BLOCK) {
+                Direction hitDir = down.getDirection();
+                normal = Vec3.atLowerCornerOf(hitDir.getNormal()).normalize();
+                impact = down.getLocation();
+            }
+        }
+
+        if (impact != null) {
+            PENDING_SLAMS.remove(player.getUUID());
+            executeSlamImpact(level, player, slam, normal, impact, look);
+        } else if (isFinalTick) {
+            // Whiffed in mid-air across the entire 5-tick swing window
+            PENDING_SLAMS.remove(player.getUUID());
+            player.displayClientMessage(Component.literal("§7No ground to slam against."), true);
+        }
+    }
+    private void executeSlamImpact(ServerLevel level, ServerPlayer player, PendingSlam slam, Vec3 normal, Vec3 impact, Vec3 look) {
         int tier = slam.tier();
-        Vec3 impact = slam.impact();
         float radius = SLAM_RADIUS[tier];
 
         // Damage and shove everything in the blast
@@ -338,9 +357,9 @@ public class SledgehammerItem extends SwordItem {
                 player.getPersistentData().putInt("WKA_NFTicks", FLING_NO_FALL_TICKS);
             }
         } else {
-            Vec3 recoil = slam.lookSnapshot().scale(-SLAM_RECOIL[tier]);
+            Vec3 recoil = look.scale(-SLAM_RECOIL[tier]);
             if (slam.wasOnGround() && recoil.y < 0.25) {
-                recoil = new Vec3(recoil.x, 0.25, recoil.z); // always lift off a little
+                recoil = new Vec3(recoil.x, 0.25, recoil.z);
             }
             Vec3 dm = player.getDeltaMovement();
             player.setDeltaMovement(dm.x * 0.3 + recoil.x, recoil.y, dm.z * 0.3 + recoil.z);
@@ -348,41 +367,46 @@ public class SledgehammerItem extends SwordItem {
         player.fallDistance = 0.0f;
         player.hurtMarked = true;
 
-// Effects: radial ceramic-style fracture lines radiating from impact
-        int arms = 5 + tier; // primary crack lines branching from center
-        int segments = 3 + tier; // jagged segments per crack arm
+        // Effects: radial ceramic-style fracture lines radiating from impact
+        Vec3 ref = Math.abs(normal.y) > 0.9 ? new Vec3(1.0, 0.0, 0.0) : new Vec3(0.0, 1.0, 0.0);
+        Vec3 tangentU = normal.cross(ref).normalize();
+        Vec3 tangentV = normal.cross(tangentU).normalize();
+        Vec3 origin = impact.add(normal.scale(0.05));
+
+        int arms = 5 + tier;
+        int segments = 3 + tier;
         double maxLen = radius * 0.9;
-        double y = impact.y + 0.15;
 
         for (int a = 0; a < arms; a++) {
             double baseAngle = (Math.PI * 2.0 * a / arms) + (level.random.nextDouble() - 0.5) * 0.45;
-            double curX = impact.x;
-            double curZ = impact.z;
+            Vec3 cur = origin;
             double angle = baseAngle;
 
             for (int s = 0; s < segments; s++) {
                 double segLen = (maxLen / segments) * (0.75 + level.random.nextDouble() * 0.5);
-                angle += (level.random.nextDouble() - 0.5) * 0.55; // sharp angular kink per segment
+                angle += (level.random.nextDouble() - 0.5) * 0.55;
 
-                double nextX = curX + Math.cos(angle) * segLen;
-                double nextZ = curZ + Math.sin(angle) * segLen;
+                Vec3 dir = tangentU.scale(Math.cos(angle)).add(tangentV.scale(Math.sin(angle))).normalize();
+                Vec3 next = cur.add(dir.scale(segLen));
+                Vec3 delta = next.subtract(cur);
+
                 level.sendParticles(WKArtifacts.RHO_LINE_PARTICLE.get(),
-                        curX, y, curZ, 0, nextX - curX, 0.0, nextZ - curZ, 1.0);
+                        cur.x, cur.y, cur.z, 0, delta.x, delta.y, delta.z, 1.0);
 
-                // Side-splinter fork off middle segments
                 if (s > 0 && s < segments - 1 && level.random.nextFloat() < 0.55f) {
                     double forkAngle = angle + (level.random.nextBoolean() ? 1 : -1) * (0.45 + level.random.nextDouble() * 0.4);
                     double forkLen = segLen * (0.5 + level.random.nextDouble() * 0.4);
-                    double forkX = curX + Math.cos(forkAngle) * forkLen;
-                    double forkZ = curZ + Math.sin(forkAngle) * forkLen;
+                    Vec3 forkDir = tangentU.scale(Math.cos(forkAngle)).add(tangentV.scale(Math.sin(forkAngle))).normalize();
+                    Vec3 forkDelta = forkDir.scale(forkLen);
+
                     level.sendParticles(WKArtifacts.RHO_LINE_PARTICLE.get(),
-                            curX, y, curZ, 0, forkX - curX, 0.0, forkZ - curZ, 1.0);
+                            cur.x, cur.y, cur.z, 0, forkDelta.x, forkDelta.y, forkDelta.z, 1.0);
                 }
 
-                curX = nextX;
-                curZ = nextZ;
+                cur = next;
             }
         }
+
         BlockState below = level.getBlockState(BlockPos.containing(impact.x, impact.y - 0.1, impact.z));
         if (!below.isAir()) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), impact.x, impact.y + 0.1, impact.z,
@@ -390,7 +414,6 @@ public class SledgehammerItem extends SwordItem {
         }
         level.sendParticles(tier == 2 ? ParticleTypes.EXPLOSION_EMITTER : ParticleTypes.EXPLOSION, impact.x, impact.y + 0.2, impact.z, 1, 0.0, 0.0, 0.0, 0.0);
 
-        // light hit for the small charge, heavy for the big ones
         sound(level, impact.x, impact.y, impact.z,
                 tier == 0 ? WKArtifacts.SLEDGEHAMMER_HIT_LIGHT.get() : WKArtifacts.SLEDGEHAMMER_HIT_HEAVY.get(), 1.3f, 1.0f);
     }

@@ -27,7 +27,7 @@
   "item.wkartifacts.rapier.designation": "\u0394-0355n",
   "item.wkartifacts.tether": "§lTether",
   "item.wkartifacts.tether.desc": "§7Hang tight! Oh you actually did. (fanmade!)",
-  "item.wkartifacts.tether.designation": "\u0394-0082f",
+  "item.wkartifacts.tether.designation": "\u0394-0184f",
   "item.wkartifacts.scissors": "§lScissors",
   "item.wkartifacts.scissors.desc": "§7Aren't you hungry too?",
   "item.wkartifacts.scissors.designation": "\u0394-0072",
@@ -107,7 +107,7 @@
   "item.wkartifacts.trinket_pouch.flavor": "Great for building superstructures- wait",
 
   "item.wkartifacts.pulse_pump": "§dPulse Pump",
-  "item.wkartifacts.pulse_pump.desc": "Grants a midair jump while above 45% charge. Use to charge (%1$s%%). Each pump jumps on its own.",
+  "item.wkartifacts.pulse_pump.desc": "Grants a midair jump while above 45% charge. Use to charge 15%. Each pump jumps on its own. You can have multiple, though they won't get stronger.",
   "item.wkartifacts.pulse_pump.flavor": "HES insured! At least, that's what you think you heard, but you can't really trust your hearing since Δ-0045 breached.",
 
 

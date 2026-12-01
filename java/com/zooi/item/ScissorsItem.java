@@ -39,13 +39,12 @@ import net.tunamods.customglint.common.CustomGlint;
 import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.UUID;
-
 public class ScissorsItem extends SwordItem {
     // ======================= TUNING =======================
     public static final int TAP_MAX_TICKS = 7;          // released before this = a quick snip
     public static final int SEVER_TICKS = 40;           // held this long (2 s) = Phantom State on release
-    public static final int AWAKEN_KILLS = 15;
-    private static final float MELEE_BONUS = 0.5f;          // added to the 1.0 base: 1.5 damage
+    public static final int AWAKEN_KILLS = 25;
+    private static final float MELEE_BONUS = 5.0f;          // added to the 1.0 base: 1.5 damage
     private static final float PHANTOM_MELEE_BONUS = 2.0f;  // 3.0 damage
     private static final double PHANTOM_REACH = 3.0;
     private static final double ATTACK_SPEED_MOD = -1.6;    // 2.4 attacks per second
@@ -57,9 +56,9 @@ public class ScissorsItem extends SwordItem {
     private static final double SNIP_MIN_DOT = 0.7;         // how wide the cone is (0.7 is about 45 degrees to each side)
     private static final int SNIP_COOLDOWN = 14;
     // throw
-    private static final float THROW_SPEED = 1.2f;
+    private static final float THROW_SPEED = 0.9f;
     private static final float THROW_RECOIL = 0.9f;
-    private static final float PHANTOM_THROW_RECOIL = 1.5f;
+    private static final float PHANTOM_THROW_RECOIL = 1.6f;
     private static final int THROW_COOLDOWN = 8;
     // Phantom State
     private static final float PHANTOM_COST = 6.0f;         // 3 hearts. It never kills you
@@ -68,7 +67,10 @@ public class ScissorsItem extends SwordItem {
     // awakened scissors
     private static final int AWAKEN_STRIKE_INTERVAL = 40;
     private static final double AWAKEN_RANGE = 4.5;
-    private static final float AWAKEN_DAMAGE = 1.0f;
+    private static final float AWAKEN_DAMAGE = 2.0f;
+    public static final double FLOAT_SIDE = 0.9;
+    public static final double FLOAT_FRONT = 0.15;
+    public static final double FLOAT_HEIGHT = 0.8;
     // ======================================================
 
     private static final UUID PHANTOM_REACH_UUID = UUID.fromString("3f1c9a52-7d4e-4b8a-9c21-6e5d0a7b1c33");
@@ -93,9 +95,15 @@ public class ScissorsItem extends SwordItem {
         }
         return false;
     }
+    public static Vec3 floatTarget(Player p, float partial) {
+        double yaw = Math.toRadians(p.getViewYRot(partial));
+        double fx = -Math.sin(yaw), fz = Math.cos(yaw);
+        return p.getPosition(partial).add(fz * FLOAT_SIDE + fx * FLOAT_FRONT, p.getBbHeight() * FLOAT_HEIGHT, -fx * FLOAT_SIDE + fz * FLOAT_FRONT);
+    }
     public static void wake(ServerPlayer p) {
-        p.displayClientMessage(Component.literal("THE SCISSORS STIR. THEY ARE HUNGRY").withStyle(Style.EMPTY.withColor(TextColor.parseColor("#4FFFD3"))), true);
-        ArtifactFx.play(p.level(), p.getX(), p.getY(), p.getZ(), ArtifactFx.awaken(), 1.0f, 1.0f);
+        String result = p.serverLevel().random.nextBoolean() ? "THE SCISSORS STIR. THEY ARE HUNGRY" : "THE TOOL AWAKENS IN YOUR HAND";
+        p.displayClientMessage(Component.literal(result).withStyle(Style.EMPTY.withColor(TextColor.parseColor("#C42121"))), true);
+        //ArtifactFx.play(p.level(), p.getX(), p.getY(), p.getZ(), SFX, 1.0f, 1.0f);
         if (p.level() instanceof ServerLevel sl) {
             ArtifactFx.stars(sl, p.position().add(0.0, p.getBbHeight() * 0.8, 0.0), 14, 0.25);
         }
@@ -169,6 +177,16 @@ public class ScissorsItem extends SwordItem {
         return Component.translatable(this.getDescriptionId(stack)).withStyle(WKArtifacts.DeltaStyle);
     }
     @Override
+    public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
+        Level level = entity.level();
+        if (level.isClientSide && entity instanceof Player player) {
+            if (player.swingTime == 0 && player.getAttackStrengthScale(0.5F) >= 0.9F) {
+                ArtifactFx.play(level, player.getX(), player.getY(), player.getZ(), WKArtifacts.SCISSORS_SWING_NC.get(), 0.8F, 1.1f);
+            }
+        }
+        return super.onEntitySwing(stack, entity);
+    }
+    @Override
     public void appendHoverText(@NotNull ItemStack stack, Level level, List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.wkartifacts.DeltaPeriphery").withStyle(WKArtifacts.DeltaStyle)
                 .append(Component.literal("  ").append(Component.translatable("item.wkartifacts.scissors.designation")).withStyle(WKArtifacts.DeltaStyle)));
@@ -213,10 +231,8 @@ public class ScissorsItem extends SwordItem {
             setGlint(stack, ready ? 2 : (isPhantom(stack) ? 1 : 0));
 
             // awakened: floats beside you and strikes anything close
-            if (isAwake(stack)) {
-                double a = now * 0.07;
-                Vec3 floating = p.position().add(Math.cos(a) * 0.9, p.getBbHeight() * 0.9 + Math.sin(a * 2.0) * 0.15, Math.sin(a) * 0.9);
-
+            if (isAwake(stack) && slot >= 0 && slot <= 8) {
+                Vec3 floating = floatTarget(p, 1.0f);
                 if (now % 10 == 0) {
                     ArtifactFx.stars(sl, floating, 1, 0.03);
                 }
@@ -234,7 +250,7 @@ public class ScissorsItem extends SwordItem {
                         Vec3 tc = best.position().add(0.0, best.getBbHeight() * 0.5, 0.0);
                         ArtifactFx.deltaLine(sl, floating, tc);
                         ArtifactFx.stars(sl, tc, 4, 0.15);
-                        ArtifactFx.play(sl, floating.x, floating.y, floating.z, ArtifactFx.strike(), 0.6f, 1.2f);
+                        ArtifactFx.play(sl, floating.x, floating.y, floating.z, WKArtifacts.SCISSORS_HIT.get(), 1.0f, 1.0f);
                         if (best.getHealth() <= 0.0f) addKill(stack);
                     }
                 }
@@ -268,7 +284,7 @@ public class ScissorsItem extends SwordItem {
         if (!(entity instanceof ServerPlayer p) || !(level instanceof ServerLevel sl)) return;
         // the 2-second mark: the scissors are ready to cut
         if (p.getTicksUsingItem() == SEVER_TICKS && p.isCrouching() && canSever(stack, sl)) {
-            ArtifactFx.play(sl, p.getX(), p.getY(), p.getZ(), ArtifactFx.ready(), 1.0f, 1.0f);
+            //ArtifactFx.play(sl, p.getX(), p.getY(), p.getZ(), SFX, 1.0f, 1.0f);
             ArtifactFx.stars(sl, p.getEyePosition().add(p.getLookAngle().scale(0.7)), 10, 0.2);
         }
     }
@@ -329,7 +345,7 @@ public class ScissorsItem extends SwordItem {
         ScissorsEntity s = new ScissorsEntity(sl, p, stack.copy());
         s.shootFromRotation(p, p.getXRot(), p.getYRot(), 0.0f, THROW_SPEED, 0.0f);
         sl.addFreshEntity(s);
-        ArtifactFx.play(sl, p.getX(), p.getY(), p.getZ(), ArtifactFx.thrown(), 1.0f, 1.0f);
+        ArtifactFx.play(sl, p.getX(), p.getY(), p.getZ(), WKArtifacts.REBAR_THROW.get(), 0.7f, 1.0f);
         SpearEntity.applyRecoil(p, isPhantom(stack) ? PHANTOM_THROW_RECOIL : THROW_RECOIL);
         p.getPersistentData().putInt("WKA_NFTicks", 40); // fall-damage grace for recoil jumps, like the spear
         stack.shrink(1);
@@ -352,8 +368,9 @@ public class ScissorsItem extends SwordItem {
         Vec3 body = p.position().add(0.0, p.getBbHeight() * 0.6, 0.0);
         sl.sendParticles(ParticleTypes.DAMAGE_INDICATOR, body.x, body.y, body.z, 8, 0.3, 0.4, 0.3, 0.1);
         ArtifactFx.stars(sl, body, 16, 0.3);
-        ArtifactFx.play(sl, p.getX(), p.getY(), p.getZ(), ArtifactFx.sever(), 1.0f, 0.7f);
+        ArtifactFx.play(sl, p.getX(), p.getY(), p.getZ(), WKArtifacts.SCISSORS_SEVER.get(), 1.0f, 1.0f);
         p.displayClientMessage(Component.literal("§3A phantom hand closes around the scissors."), true);
         p.getCooldowns().addCooldown(this, 20);
     }
+
 }

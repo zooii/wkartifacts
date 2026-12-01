@@ -50,7 +50,7 @@ public class AuraClient {
         final int[] strandCooldowns = new int[STRAND_COUNT];
         Vec3 lastWorldPos = null;
         int missing = 0;
-
+        int bits;
         State() {
             for (int i = 0; i < STRAND_COUNT; i++) {
                 strandOffsets[i] = new Vec3(0.0, 1.0, 0.0);
@@ -71,11 +71,15 @@ public class AuraClient {
         s.delta = (bits & AuraManager.BIT_DELTA) != 0;
         s.rho = (bits & AuraManager.BIT_RHO) != 0;
         s.theta = (bits & AuraManager.BIT_THETA) != 0;
+        s.bits = bits;
         if (!s.theta) {
             clearThetaGlow(entityId);
         }
     }
-
+    public static boolean has(int entityId, int bit) {
+        State s = STATES.get(entityId);
+        return s != null && (s.bits & bit) != 0;
+    }
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
@@ -109,7 +113,6 @@ public class AuraClient {
             if (st.delta) tickDelta(mc, level, p, st);
             if (st.rho) tickRho(level, p);
             if (st.theta) tickTheta(p);
-            tickGloves(mc, level);
             st.lastWorldPos = p.position();
             return false;
         });
@@ -198,7 +201,6 @@ public class AuraClient {
             st.strandCooldowns[i] = STRAND_LIFETIME - 3;
         }
     }
-
     // ---- Rho: glyphs orbiting and drifting up around the player ----
     private static void tickRho(ClientLevel level, Player p) {
         RandomSource r = level.random;
@@ -209,52 +211,5 @@ public class AuraClient {
         level.addParticle(WKArtifacts.GLYPH_PARTICLE.get(),
                 p.getX() + Math.cos(angle) * radius, y, p.getZ() + Math.sin(angle) * radius,
                 p.getId(), angle, radius);
-    }
-    // ---- Glove: trails around the glove while it's switched on ----
-    private static final Map<Integer, Vec3> GLOVE_LAST = new HashMap<>();
-
-    private static boolean gloveOn(ItemStack s) {
-        return s.getItem() instanceof GloveItem && s.hasTag() && s.getTag().getBoolean("Active");
-    }
-
-    private static void tickGloves(Minecraft mc, ClientLevel level) {
-        SpriteSet sprites = LineParticle.Provider.getSprites();
-        if (sprites == null) return;
-        RandomSource r = level.random;
-
-        for (Player p : level.players()) {
-            boolean mainOn = gloveOn(p.getMainHandItem());
-            boolean offOn = !mainOn && gloveOn(p.getOffhandItem());
-            if (!mainOn && !offOn) {
-                GLOVE_LAST.remove(p.getId());
-                continue;
-            }
-            if (mc.player != null && p.distanceToSqr(mc.player) > 48 * 48) continue;
-
-            boolean rightSide = (p.getMainArm() == HumanoidArm.RIGHT) != offOn;
-            Vec3 look = p.getViewVector(1.0F);
-            Vec3 right = look.cross(new Vec3(0.0, 1.0, 0.0));
-            right = right.lengthSqr() > 1.0E-4 ? right.normalize() : Vec3.ZERO;
-            // roughly where the glove is on screen: in front, off to one side, a bit low
-            Vec3 hand = p.getEyePosition().add(look.scale(0.55)).add(right.scale(rightSide ? 0.32 : -0.32)).add(0.0, -0.30, 0.0);
-
-            // a line from last tick's hand position to this one: the trail
-            Vec3 last = GLOVE_LAST.put(p.getId(), hand);
-            if (last != null) {
-                double d = last.distanceTo(hand);
-                if (d > 0.02 && d < 3.0) {
-                    mc.particleEngine.add(new LineParticle(level, last.x, last.y, last.z, hand.x - last.x, hand.y - last.y, hand.z - last.z,
-                            sprites, LineParticle.DELTA_BLEND));
-                }
-            }
-            // a couple of short wisps off the hand
-            for (int i = 0; i < 2; i++) {
-                Vec3 dir = new Vec3(r.nextDouble() * 2 - 1, r.nextDouble() * 2 - 1, r.nextDouble() * 2 - 1);
-                if (dir.lengthSqr() < 0.01) continue;
-                dir = dir.normalize().scale(0.2 + r.nextDouble() * 0.35);
-                Vec3 s = hand.add(dir.scale(0.3));
-                mc.particleEngine.add(new LineParticle(level, s.x, s.y, s.z, dir.x, dir.y, dir.z, sprites, LineParticle.DELTA_BLEND));
-            }
-        }
     }
 }

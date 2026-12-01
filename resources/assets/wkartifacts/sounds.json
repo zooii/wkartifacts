@@ -116,6 +116,16 @@
       "wkartifacts:item_artifact_scissors_swing5"
     ]
   },
+  "scissors_sever": {
+    "sounds": ["wkartifacts:item_artifact_scissors_sever"]
+  },
+  "scissors_hit": {
+    "sounds": [
+      "wkartifacts:item_artifact_scissors_hit1",
+      "wkartifacts:item_artifact_scissors_hit2",
+      "wkartifacts:item_artifact_scissors_hit3"
+    ]
+  },
   "timepiece_active_loop": {
     "category": "players",
     "sounds": ["wkartifacts:item_artifact_timepiece_active_loop"]
@@ -348,13 +358,14 @@
     "category": "blocks",
     "sounds": [
       "wkartifacts:block_rho_altar_consume1",
-      "wkartifacts:block_rho_altar_consume2",
-      "wkartifacts:block_rho_altar_consume3",
-      "wkartifacts:block_rho_altar_consume4",
-      "wkartifacts:block_rho_altar_consume5",
-      "wkartifacts:block_rho_altar_consume6",
-      "wkartifacts:block_rho_altar_consume7",
-      "wkartifacts:block_rho_altar_consume8"
+      "wkartifacts:block_rho_altar_consume2"
+    ]
+  },
+  "rho_altar_reject": {
+    "category": "blocks",
+    "sounds": [
+      "wkartifacts:block_rho_altar_reject1",
+      "wkartifacts:block_rho_altar_reject2"
     ]
   },
   "blessing_double_jump": {

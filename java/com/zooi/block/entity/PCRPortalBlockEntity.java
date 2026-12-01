@@ -27,7 +27,6 @@ public class PCRPortalBlockEntity extends BlockEntity {
     private BlockPos linkedPortalPos = null;
     private BlockPos sourcePCRPos = null;
     private int closeTimer = -1;
-    private int animTick = 0;
     public PCRPortalBlockEntity(BlockPos pos, BlockState state) {
         super(WKArtifacts.PCR_PORTAL_BE.get(), pos, state);
     }
@@ -47,30 +46,7 @@ public class PCRPortalBlockEntity extends BlockEntity {
             setChanged();
         }
     }
-    public static void clientTick(Level level, BlockPos pos, BlockState state, PCRPortalBlockEntity be) {
-        // The spiral belongs to the monolith, so only in the Rho dimension (not the plain rift at the PCR)
-        if (!level.dimension().equals(WKArtifacts.RHO_KEY)) return;
 
-        double cx = pos.getX() + 0.5D, cz = pos.getZ() + 0.5D;
-        double height = MonolithRenderer.HEIGHT + 0.5D;
-        // centered a bit above the monolith's middle
-        double cy = pos.getY() + MonolithRenderer.FLOOR_OFFSET + MonolithRenderer.HEIGHT * 0.5D + 0.35D;
-        double t = level.getGameTime() * 0.08D;
-        int points = 14;
-        double radius = 0.55D;
-        double px = 0, py = 0, pz = 0;
-        for (int i = 0; i <= points; i++) {
-            double prog = i / (double) points;
-            double ang = prog * Math.PI * 4.0D + t; // two full turns
-            double x = cx + Math.cos(ang) * radius;
-            double y = cy - height / 2.0D + prog * height;
-            double z = cz + Math.sin(ang) * radius;
-            if (i > 0) {
-                level.addParticle(WKArtifacts.RHO_LINE_PARTICLE.get(), px, py, pz, x - px, y - py, z - pz);
-            }
-            px = x; py = y; pz = z;
-        }
-    }
     public void setSourcePCRPos(BlockPos pcrPos) {
         this.sourcePCRPos = pcrPos;
         setChanged();

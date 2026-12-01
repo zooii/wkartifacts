@@ -133,7 +133,7 @@ public class TrinketEvents {
 
         // 0.42 is a normal jump. Height grows with speed squared, hence the square root
         double t = Math.min(1.0, (charge - PUMP_READY) / (PUMP_FULL - PUMP_READY));
-        double vy = 0.42 * Math.sqrt(1.0 + 0.30 * t);
+        double vy = 0.62 * Math.sqrt(1.0 + 0.30 * t);
         if (p.hasEffect(MobEffects.JUMP)) {
             vy += 0.1 * (p.getEffect(MobEffects.JUMP).getAmplifier() + 1); // Jump Boost stacks
         }

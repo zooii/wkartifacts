@@ -10,11 +10,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 public class C2SDoubleJumpPacket {
     // Minimum time between two air jumps (any source). Stops a fast double-tap from burning both at once
     private static final int AIR_JUMP_GAP_TICKS = 8;
+    private static final Map<UUID, Integer> LAST_AIR_JUMP = new HashMap<>();
 
     public C2SDoubleJumpPacket() {}
     public C2SDoubleJumpPacket(FriendlyByteBuf buf) {}
@@ -28,16 +33,23 @@ public class C2SDoubleJumpPacket {
             if (player.onGround() || player.getAbilities().flying || player.isSpectator() || player.isInWater()
                     || player.onClimbable() || player.isFallFlying() || player.isPassenger()) {return;}
 
-            var data = player.getPersistentData();
-            int last = data.contains("WKA_LastAirJump") ? data.getInt("WKA_LastAirJump") : -100;
+            int last = LAST_AIR_JUMP.getOrDefault(player.getUUID(), -100);
+            if (player.tickCount < last) {
+                last = -100; // player entity / tick counter reset on load
+            }
             if (player.tickCount - last < AIR_JUMP_GAP_TICKS) {return;}
 
             // Which air jump gets spent: Overwhelmed first (free), then a Pulse Pump. Swap the order to change it
             if (tryOverwhelmed(player) || TrinketEvents.tryPumpJump(player)) {
-                data.putInt("WKA_LastAirJump", player.tickCount);
+                LAST_AIR_JUMP.put(player.getUUID(), player.tickCount);
+                player.getPersistentData().putInt("WKA_NFTicks", 10);
             }
         });
         context.setPacketHandled(true);
+    }
+
+    public static void clearPlayer(UUID uuid) {
+        LAST_AIR_JUMP.remove(uuid);
     }
 
     private static boolean tryOverwhelmed(ServerPlayer player) {

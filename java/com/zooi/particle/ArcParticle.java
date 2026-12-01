@@ -12,11 +12,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3f;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 public class ArcParticle extends TextureSheetParticle {
+    public static final float[] TINT_DELTA = {0.40f, 0.95f, 0.85f};
+    public static final float[] TINT_RHO = {1.00f, 0.25f, 0.20f};
+    public static final float[] TINT_THETA = {0.50f, 0.46f, 0.95f};
     private static class Strand {
         final List<Vec3> points = new ArrayList<>();
         final float width;       // 1 = main bolt, smaller = fork
@@ -26,18 +29,21 @@ public class ArcParticle extends TextureSheetParticle {
             this.taperToTip = taperToTip;
         }
     }
+
     private final Vec3 start;
     private final Vec3 end;
     private final float length;
     private final float[] tint;
     private final List<Strand> strands = new ArrayList<>();
-    public ArcParticle(ClientLevel level, double x, double y, double z, double dx, double dy, double dz, SpriteSet sprites) {
+
+    public ArcParticle(ClientLevel level, double x, double y, double z, double dx, double dy, double dz, SpriteSet sprites, @Nullable float[] fixedTint) {
         super(level, x, y, z);
         this.start = new Vec3(x, y, z);
         this.end = new Vec3(x + dx, y + dy, z + dz);
         this.length = (float) this.start.distanceTo(this.end);
-        this.tint = PeripheryTint.nearest(level, x, y, z);
-        this.lifetime = 4 + this.random.nextInt(4);
+        this.tint = (fixedTint != null) ? fixedTint : PeripheryTint.nearest(level,x,y,z);
+
+        this.lifetime = 4 + this.random.nextInt(4); // bursts in, fizzles within ~0.2 to 0.35 s
         this.hasPhysics = false;
         this.pickSprite(sprites);
         this.setBoundingBox(new AABB(this.start, this.end).inflate(2.0D));
@@ -55,13 +61,16 @@ public class ArcParticle extends TextureSheetParticle {
         Vec3 dir = this.end.subtract(this.start);
         double len = dir.length();
         if (len < 0.05D) return;
+
         Vec3 axis = dir.scale(1.0D / len);
         Vec3 ref = Math.abs(axis.y) > 0.9D ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
         Vec3 side1 = axis.cross(ref).normalize();
         Vec3 side2 = axis.cross(side1);
+
         int segs = Mth.clamp((int) (len / 0.45D), 3, 30);
         double segLen = len / segs;
-        double amplitude = segLen * 0.75D; // proportional to segment size = sharp angles, even on long bolts
+        double amplitude = segLen * 0.75D;
+
         Strand main = new Strand(1.0f, false);
         main.points.add(this.start);
         for (int i = 1; i < segs; i++) {
@@ -74,6 +83,7 @@ public class ArcParticle extends TextureSheetParticle {
         }
         main.points.add(this.end);
         this.strands.add(main);
+        // Small forks off the middle of the bolt
         for (int i = 1; i < main.points.size() - 1; i++) {
             if (this.random.nextFloat() > 0.28f) continue;
             Vec3 p = main.points.get(i);
@@ -120,28 +130,9 @@ public class ArcParticle extends TextureSheetParticle {
                 ribbon(buffer, a, b, wa, wb, 1.0f, 1.0f, 1.0f, intensity, u0, v0, u1, v1);
             }
         }
-        float flashSize = Mth.clamp(0.10f + this.length * 0.012f, 0.12f, 0.35f) * (0.6f + 0.4f * intensity);
-        float cx = (float) (this.start.x - cam.x);
-        float cy = (float) (this.start.y - cam.y);
-        float cz = (float) (this.start.z - cam.z);
-        Vector3f left = camera.getLeftVector();
-        Vector3f up = camera.getUpVector();
-        //billboard(buffer, cx, cy, cz, left, up, flashSize * 2.4f, this.tint[0], this.tint[1], this.tint[2], intensity * 0.5f, u0, v0, u1, v1);
-        //billboard(buffer, cx, cy, cz, left, up, flashSize, 1.0f, 1.0f, 1.0f, intensity, u0, v0, u1, v1);
     }
     private static float taper(Strand s, float t) {
         return s.taperToTip ? (1.0f - 0.85f * t) : (0.6f + 0.4f * Mth.sin(Mth.PI * t));
-    }
-    private static void billboard(VertexConsumer buffer, float cx, float cy, float cz, Vector3f left, Vector3f up, float size,
-                                  float r, float g, float b, float a, float u0, float v0, float u1, float v1) {
-        int light = 15728880;
-        float lx = left.x() * size, ly = left.y() * size, lz = left.z() * size;
-        float ux = up.x() * size, uy = up.y() * size, uz = up.z() * size;
-
-        buffer.vertex(cx + lx + ux, cy + ly + uy, cz + lz + uz).uv(u0, v0).color(r, g, b, a).uv2(light).endVertex();
-        buffer.vertex(cx + lx - ux, cy + ly - uy, cz + lz - uz).uv(u0, v1).color(r, g, b, a).uv2(light).endVertex();
-        buffer.vertex(cx - lx - ux, cy - ly - uy, cz - lz - uz).uv(u1, v1).color(r, g, b, a).uv2(light).endVertex();
-        buffer.vertex(cx - lx + ux, cy - ly + uy, cz - lz + uz).uv(u1, v0).color(r, g, b, a).uv2(light).endVertex();
     }
     private static void ribbon(VertexConsumer buffer, Vec3 a, Vec3 b, float wa, float wb,float r, float g, float bl, float alpha,float u0, float v0, float u1, float v1) {
         Vec3 dir = b.subtract(a);
@@ -167,12 +158,19 @@ public class ArcParticle extends TextureSheetParticle {
     }
     public static class Provider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet sprites;
+        private final float[] tint;
+        /** Takes the nearest PCR's periphery color. */
         public Provider(SpriteSet sprites) {
+            this(sprites, null);
+        }
+        /** A fixed color: ArcParticle.TINT_[periphery]. */
+        public Provider(SpriteSet sprites, @Nullable float[] tint) {
             this.sprites = sprites;
+            this.tint = tint;
         }
         @Override
-        public Particle createParticle(SimpleParticleType type, ClientLevel level,double x, double y, double z,double dx, double dy, double dz) {
-            return new ArcParticle(level, x, y, z, dx, dy, dz, this.sprites);
+        public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double dx, double dy, double dz) {
+            return new ArcParticle(level, x, y, z, dx, dy, dz, this.sprites, this.tint);
         }
     }
 }

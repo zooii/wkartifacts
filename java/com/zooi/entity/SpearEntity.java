@@ -265,7 +265,7 @@ public class SpearEntity extends AbstractArrow implements ItemSupplier {
         if (victim == this.getOwner()) {return;}
         this.inGround = false;
         int heat = RebarSpearItem.getHeat(this.getItem());
-        float damage = (isReturning() ? 10.0F : 16.0F) + (heat / 20.0F);
+        float damage = (isReturning() ? 10.0F : 16.0F) + (heat / 15.0F);
         victim.hurt(this.damageSources().arrow(this, this.getOwner()), damage);
         ItemStack spearStack = this.getItem().copy();
         RebarSpearItem.addHeat(spearStack, -5);

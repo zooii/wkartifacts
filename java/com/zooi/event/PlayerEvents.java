@@ -1,5 +1,6 @@
 package com.zooi.wkartifacts.event;
 import com.zooi.wkartifacts.item.CleaverItem;
+import com.zooi.wkartifacts.network.C2SDoubleJumpPacket;
 import com.zooi.wkartifacts.network.NetworkHandler;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -7,6 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import com.zooi.wkartifacts.WKArtifacts;
@@ -32,6 +34,10 @@ public class PlayerEvents {
         if (ticks > 0) {
             player.getPersistentData().putInt("WKA_NFTicks", ticks - 1);
         }
+    }
+    @SubscribeEvent
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        C2SDoubleJumpPacket.clearPlayer(event.getEntity().getUUID());
     }
     @SubscribeEvent
     public static void onPlayerHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {

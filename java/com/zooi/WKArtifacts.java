@@ -47,13 +47,19 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 @Mod(WKArtifacts.MOD_ID)
 public class WKArtifacts {
+    // --- AUX/MISC ---
     public static final String MOD_ID = "wkartifacts";
     public static final Style DeltaStyle = Style.EMPTY.withColor(TextColor.parseColor("#4FFFD3"));
     public static final Style EyeStyle = Style.EMPTY.withColor(TextColor.parseColor("#FF7C7C"));
     public static final Style ThetaStyle = Style.EMPTY.withColor(TextColor.parseColor("#372F77"));
     public static final Style RhoStyle = Style.EMPTY.withColor(TextColor.parseColor("#AA0000"));
+    public static final List<String> DELTA_ARTIFACTS = List.of("glove", "timepiece", "remote", "rapier", "scissors", "tether");
+    public static final List<String> RHO_ARTIFACTS = List.of("return_rebar", "cleaver", "translocator", "sledgehammer");
+    public static final List<String> THETA_ARTIFACTS = List.of("absence");
     // --- REGISTRIES ---
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
@@ -100,9 +106,9 @@ public class WKArtifacts {
     public static final RegistryObject<Item> TRANSLOCATOR = ITEMS.register("translocator",
             () -> new TranslocatorItem(new Item.Properties().stacksTo(1).fireResistant()));
     public static final RegistryObject<Item> REBAR_SPEAR = ITEMS.register("return_rebar",
-            () -> new RebarSpearItem(Tiers.IRON, 6, -3.0F, new Item.Properties().fireResistant()));
+            () -> new RebarSpearItem(Tiers.DIAMOND, 5, -3.0F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> SLEDGEHAMMER = ITEMS.register("sledgehammer",
-            () -> new SledgehammerItem(Tiers.IRON, 6, -3.5F, new Item.Properties().fireResistant()));
+            () -> new SledgehammerItem(Tiers.DIAMOND, 6, -3.5F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> TIMEPIECE = ITEMS.register("timepiece",
             () -> new TimepieceItem(new Item.Properties().stacksTo(1).fireResistant()));
     public static final RegistryObject<Item> GLOVE = ITEMS.register("glove",
@@ -110,13 +116,13 @@ public class WKArtifacts {
     public static final RegistryObject<Item> REMOTE = ITEMS.register("remote",
             () -> new RemoteItem(new Item.Properties().stacksTo(1).fireResistant()));
     public static final RegistryObject<Item> RAPIER = ITEMS.register("rapier",
-            () -> new RapierItem(Tiers.IRON, 4, -2.2F, new Item.Properties().fireResistant()));
+            () -> new RapierItem(Tiers.DIAMOND, 4, -2.2F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> SCISSORS = ITEMS.register("scissors",
-            () -> new ScissorsItem(Tiers.IRON, 4, -2.2F, new Item.Properties().fireResistant()));
+            () -> new ScissorsItem(Tiers.DIAMOND, 4, -2.2F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> ABSENCE = ITEMS.register("absence",
             () -> new AbsenceItem(new Item.Properties().stacksTo(1).fireResistant()));
     public static final RegistryObject<Item> CLEAVER = ITEMS.register("cleaver",
-            () -> new CleaverItem(Tiers.IRON, 4, -2.6F, new Item.Properties().fireResistant()));
+            () -> new CleaverItem(Tiers.DIAMOND, 4, -2.6F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> TETHER = ITEMS.register("tether",
             () -> new TetherItem(new Item.Properties().stacksTo(1).fireResistant()));
     public static final RegistryObject<Item> GLYPH_CANVAS = ITEMS.register("glyph_canvas",
@@ -245,6 +251,8 @@ public class WKArtifacts {
     public static final RegistryObject<SoundEvent> SCISSORS_RETURN_CATCH = registerSound("scissors_return_catch");
     public static final RegistryObject<SoundEvent> SCISSORS_SWING_NC = registerSound("scissors_swing_nc");
     public static final RegistryObject<SoundEvent> SCISSORS_SWING = registerSound("scissors_swing");
+    public static final RegistryObject<SoundEvent> SCISSORS_SEVER = registerSound("scissors_sever");
+    public static final RegistryObject<SoundEvent> SCISSORS_HIT = registerSound("scissors_hit");
     public static final RegistryObject<SoundEvent> TETHER_STRAIN_LOOP = registerSound("tether_strain_loop");
     public static final RegistryObject<SoundEvent> TETHER_BREAKOFF = registerSound("tether_breakoff");
     public static final RegistryObject<SoundEvent> TETHER_HOOK = registerSound("tether_hook");
@@ -263,6 +271,7 @@ public class WKArtifacts {
     public static final RegistryObject<SoundEvent> PCR_ERROR = registerSound("pcr_error");
     public static final RegistryObject<SoundEvent> RHO_ALTAR_ACTIVATE = registerSound("rho_altar_activate");
     public static final RegistryObject<SoundEvent> RHO_ALTAR_CONSUME = registerSound("rho_altar_consume");
+    public static final RegistryObject<SoundEvent> RHO_ALTAR_REJECT = registerSound("rho_altar_reject");
     public static final RegistryObject<SoundEvent> PERIPHERY_DELTA_LOOP = registerSound("periphery_delta_loop");
     public static final RegistryObject<SoundEvent> PERIPHERY_RHO_LOOP = registerSound("periphery_rho_loop");
     public static final RegistryObject<SoundEvent> DOUBLE_JUMP = registerSound("blessing_double_jump");
@@ -282,8 +291,10 @@ public class WKArtifacts {
     public static final RegistryObject<SimpleParticleType> BLOOD_PARTICLE = PARTICLES.register("blood", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> SPARK_PARTICLE = PARTICLES.register("spark", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> ARC_PARTICLE = PARTICLES.register("arc", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> DELTA_ARC_PARTICLE = PARTICLES.register("delta_arc", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> WHITE_LINE_PARTICLE = PARTICLES.register("white_line", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> PINK_LINE_PARTICLE = PARTICLES.register("pink_line", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> THETA_LINE_PARTICLE = PARTICLES.register("theta_line", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> DELTA_BLEND_LINE_PARTICLE = PARTICLES.register("delta_blend_line", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> REMOTE_NODE_PARTICLE = PARTICLES.register("remote_node", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> DELTA_LINE_PARTICLE = PARTICLES.register("delta_line", () -> new SimpleParticleType(true));

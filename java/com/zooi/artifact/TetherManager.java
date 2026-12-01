@@ -178,7 +178,7 @@ public class TetherManager {
 
         lineDamage(level, player, start, end, LINE_DAMAGE);
 
-        level.sendParticles(WKArtifacts.ARC_PARTICLE.get(), start.x, start.y, start.z, 0,
+        level.sendParticles(WKArtifacts.DELTA_ARC_PARTICLE.get(), start.x, start.y, start.z, 0,
                 end.x - start.x, end.y - start.y, end.z - start.z, 1.0);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), WKArtifacts.BLINK_EYE_USE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
 

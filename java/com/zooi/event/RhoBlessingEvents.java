@@ -140,9 +140,9 @@ public class RhoBlessingEvents {
                 player.getPersistentData().putInt("JudgementFlapTimer", flapTimer);
                 if (player.tickCount % 40 == 0) {
                     if (player.getFoodData().getFoodLevel() > 0) {
-                        player.getFoodData().setFoodLevel(player.getFoodData().getFoodLevel() - 1);
+                        player.getFoodData().setFoodLevel(player.getFoodData().getFoodLevel() - 3);
                     } else {
-                        player.hurt(player.damageSources().starve(), 1.0F);
+                        player.hurt(player.damageSources().starve(), 2.0F);
                     }
                 }
             } else {
@@ -206,32 +206,26 @@ public class RhoBlessingEvents {
 
         // Use movement direction if moving fast enough, otherwise fallback to look direction
         Vec3 displacement = currPos.subtract(prevPos);
-        Vec3 forward = displacement.lengthSqr() > 0.0025D
-                ? displacement.normalize()
-                : player.getLookAngle().normalize();
-
+        Vec3 forward = displacement.lengthSqr() > 0.0025D ? displacement.normalize() : player.getLookAngle().normalize();
         Vec3 worldUp = Math.abs(forward.y) > 0.95D ? new Vec3(1.0D, 0.0D, 0.0D) : new Vec3(0.0D, 1.0D, 0.0D);
         Vec3 right = forward.cross(worldUp).normalize();
         Vec3 up = right.cross(forward).normalize();
-
-        double radius = 0.85D;     // wider than the spear so it clears the player's body
-        double spinSpeed = 0.38D;  // radians per tick
+        double radius = 0.85D;
+        double spinSpeed = 0.38D;
         double prevBaseAngle = (player.tickCount - 1) * spinSpeed;
         double currBaseAngle = player.tickCount * spinSpeed;
-
-        int arms = 8; // 4 arms = crisp spinning cross (+); change to 8 if you want the 8-point spear star
+        int arms = 8;
         for (int i = 0; i < arms; i++) {
             double armOffset = i * (Math.PI * 2.0D / arms);
 
             double prevAngle = prevBaseAngle + armOffset;
             Vec3 prevPoint = prevPos
-                    .subtract(forward.scale(0.35D)) // slightly behind the player's back
+                    //.subtract(forward.scale(0.35D))
                     .add(right.scale(Math.cos(prevAngle) * radius))
                     .add(up.scale(Math.sin(prevAngle) * radius));
-
             double currAngle = currBaseAngle + armOffset;
             Vec3 currPoint = currPos
-                    .subtract(forward.scale(0.35D))
+                    //.subtract(forward.scale(0.35D))
                     .add(right.scale(Math.cos(currAngle) * radius))
                     .add(up.scale(Math.sin(currAngle) * radius));
 
@@ -292,7 +286,6 @@ public class RhoBlessingEvents {
             Vec3 right = look.cross(reference).normalize();
             Vec3 up = right.cross(look).normalize();
 
-// Every flap differs: a random starting angle (plus a steady twist from flap to flap), random tightness and length
             double phase = rnd.nextDouble() * Math.PI * 2.0 + flaps * 0.9;
             double rotations = 1.3 + rnd.nextDouble() * 1.4;
             double radius = 0.80 + rnd.nextDouble() * 0.80;
@@ -305,7 +298,7 @@ public class RhoBlessingEvents {
                 for (int i = 0; i <= points; i++) {
                     double progress = (double) i / points;
                     double angle = phase + strand * Math.PI + progress * Math.PI * 2.0 * rotations;
-                    double r = radius * (0.3 + 0.7 * progress); // narrow at the player, widening away from them
+                    double r = radius * (0.3 + 0.7 / progress); // narrow at the player, widening away from them
                     Vec3 p = origin.add(look.scale(0.3 + progress * length))
                             .add(right.scale(Math.cos(angle) * r))
                             .add(up.scale(Math.sin(angle) * r));

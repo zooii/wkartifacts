@@ -253,33 +253,64 @@ public class GloveItem extends Item {
     }
     public static void updateGlintState(ItemStack stack) {
         CompoundTag tag = stack.getOrCreateTag();
-        boolean isLockedOut = stack.getOrCreateTag().getBoolean("LockedOut");
-        if (tag.contains("GlintLockedOut") && tag.getBoolean("GlintLockedOut") == isLockedOut && CustomGlint.has(stack)) {
+        boolean isActive = tag.getBoolean("Active");
+        boolean isLockedOut = tag.getBoolean("LockedOut");
+        boolean aboveHalf = getCharge(stack) >= LOCKOUT_THRESHOLD;
+
+        // 0 = Delta Teal (Any state >= 50%)
+        // 1 = Blue       (Active && < 50%)
+        // 2 = Red        (Inactive/LockedOut && < 50%)
+        int targetMode;
+        if (aboveHalf) {
+            targetMode = 0;
+        } else if (isActive && !isLockedOut) {
+            targetMode = 1;
+        } else {
+            targetMode = 2;
+        }
+
+        if (tag.contains("GlintMode") && tag.getInt("GlintMode") == targetMode && CustomGlint.has(stack)) {
             return;
         }
-        tag.putBoolean("GlintLockedOut", isLockedOut);
-        if (isLockedOut) {
-            CustomGlint.write(
-                    stack,
-                    CustomGlint.AURORA,
-                    new int[]{ 0xFFFF2222, 0xFF880000 },
-                    1.0f,
-                    true,
-                    1.0f,
-                    false
-            );
-            CustomGlint.setGlowColors(stack, new int[]{ 0xFFFF4444, 0xFFFF0000 });
-        } else {
-            CustomGlint.write(
-                    stack,
-                    CustomGlint.AURORA,
-                    new int[]{ 0xFF00C8FF, 0xFF0033FF },
-                    1.0f,
-                    true,
-                    1.0f,
-                    false
-            );
-            CustomGlint.setGlowColors(stack, new int[]{ 0xFF00E1FF, 0xFF0088FF });
+        tag.putInt("GlintMode", targetMode);
+
+        switch (targetMode) {
+            case 2 -> { // Inactive / Locked out below 50%: Red
+                CustomGlint.write(
+                        stack,
+                        CustomGlint.AURORA,
+                        new int[]{ 0xFFFF2222, 0xFF880000 },
+                        1.0f,
+                        true,
+                        1.0f,
+                        false
+                );
+                CustomGlint.setGlowColors(stack, new int[]{ 0xFFFF4444, 0xFFFF0000 });
+            }
+            case 1 -> { // Active below 50%: Existing Blue
+                CustomGlint.write(
+                        stack,
+                        CustomGlint.AURORA,
+                        new int[]{ 0xFF00C8FF, 0xFF0033FF },
+                        1.0f,
+                        true,
+                        1.0f,
+                        false
+                );
+                CustomGlint.setGlowColors(stack, new int[]{ 0xFF00E1FF, 0xFF0088FF });
+            }
+            default -> { // Above 50% (Active or Inactive): Delta Teal
+                CustomGlint.write(
+                        stack,
+                        CustomGlint.AURORA,
+                        new int[]{ 0xFF87E0C8, 0xFFCDFFF1 },
+                        1.0f,
+                        true,
+                        1.0f,
+                        false
+                );
+                CustomGlint.setGlowColors(stack, new int[]{ 0xFF87E0C8, 0xFFCDFFF1 });
+            }
         }
     }
 }

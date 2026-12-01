@@ -33,13 +33,6 @@ public class ClientSetup {
                         }
                         return 0.0F;
                     });
-            ItemProperties.register(WKArtifacts.REBAR_SPEAR.get(), new ResourceLocation(WKArtifacts.MOD_ID, "return_rebar_using"),
-                    (stack, level, entity, seed) -> {
-                        if (entity != null && entity.isUsingItem() && entity.getUseItem() == stack) {
-                            return 1.0F;
-                        }
-                        return 0.0F;
-                    });
             ItemProperties.register(WKArtifacts.TRANSLOCATOR.get(), new ResourceLocation(WKArtifacts.MOD_ID,"translocator_using"),
                     (stack, level, entity, seed) -> {
                         if (entity != null && entity.isUsingItem() && entity.getUseItem() == stack) {
@@ -119,9 +112,11 @@ public class ClientSetup {
         event.registerSpriteSet(WKArtifacts.BLOOD_PARTICLE.get(), BloodParticle.Provider::new);
         event.registerSpriteSet(WKArtifacts.SPARK_PARTICLE.get(), SparkParticle.Provider::new);
         event.registerSpriteSet(WKArtifacts.ARC_PARTICLE.get(), ArcParticle.Provider::new);
+        event.registerSpriteSet(WKArtifacts.DELTA_ARC_PARTICLE.get(), s -> new ArcParticle.Provider(s, ArcParticle.TINT_DELTA));
         event.registerSpriteSet(WKArtifacts.FRACTURE_BEACON_PARTICLE.get(), FractureBeaconParticle.Provider::new);
         event.registerSpriteSet(WKArtifacts.WHITE_LINE_PARTICLE.get(), s -> new LineParticle.Provider(s, LineParticle.WHITE));
         event.registerSpriteSet(WKArtifacts.PINK_LINE_PARTICLE.get(), s -> new LineParticle.Provider(s, LineParticle.PINK));
+        event.registerSpriteSet(WKArtifacts.THETA_LINE_PARTICLE.get(), s -> new LineParticle.Provider(s, LineParticle.THETA));
         event.registerSpriteSet(WKArtifacts.DELTA_BLEND_LINE_PARTICLE.get(), s -> new LineParticle.Provider(s, LineParticle.DELTA_BLEND));
         event.registerSpriteSet(WKArtifacts.REMOTE_NODE_PARTICLE.get(), RemoteNodeParticle.Provider::new);
         event.registerSpriteSet(WKArtifacts.DELTA_LINE_PARTICLE.get(), LineParticle.Provider::new);

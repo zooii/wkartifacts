@@ -1,6 +1,7 @@
 package com.zooi.wkartifacts.aura;
 
 import com.zooi.wkartifacts.WKArtifacts;
+import com.zooi.wkartifacts.item.ScissorsItem;
 import com.zooi.wkartifacts.network.AuraSyncPacket;
 import com.zooi.wkartifacts.network.NetworkHandler;
 import net.minecraft.resources.ResourceLocation;
@@ -24,25 +25,29 @@ public class AuraManager {
     public static final int BIT_DELTA = 1;
     public static final int BIT_RHO = 2;
     public static final int BIT_THETA = 4;
+    public static final int BIT_SCISSORS = 8;
     // ======================= TUNING =======================
     // How many DIFFERENT artifacts of a periphery it takes to get its aura
     private static final int DELTA_REQUIRED = 3;
     private static final int RHO_REQUIRED = 2;
     private static final int THETA_REQUIRED = 1;
-    // Item registry names, WITHOUT the "wkartifacts:" part. Check these against your real ones!
-    private static final List<String> DELTA_ARTIFACTS = List.of("glove", "timepiece", "remote", "rapier", "scissors", "tether");
-    private static final List<String> RHO_ARTIFACTS = List.of("return_rebar", "cleaver", "translocator", "sledgehammer");
-    private static final List<String> THETA_ARTIFACTS = List.of("absence");
     // ======================================================
     private static final Map<UUID, Integer> LAST_SENT = new HashMap<>();
     private static boolean has(Player player, String registryName) {
         Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(WKArtifacts.MOD_ID, registryName));
-        if (item == null || item == Items.AIR) return false; // name doesn't exist (typo?)
+        if (item == null || item == Items.AIR) return false;
         for (ItemStack stack : player.getInventory().items) {
             if (stack.is(item)) return true;
         }
         for (ItemStack stack : player.getInventory().offhand) {
             if (stack.is(item)) return true;
+        }
+        return false;
+    }
+    private static boolean hasFloatingScissors(Player player) {
+        ItemStack main = player.getMainHandItem();
+        for (ItemStack s : player.getInventory().items) {
+            if (s.getItem() instanceof ScissorsItem && ScissorsItem.isAwake(s) && s != main) return true;
         }
         return false;
     }
@@ -56,9 +61,10 @@ public class AuraManager {
     /** Which auras this player currently qualifies for, as a bitmask. */
     public static int computeBits(Player player) {
         int bits = 0;
-        if (countOwned(player, DELTA_ARTIFACTS) >= DELTA_REQUIRED) bits |= BIT_DELTA;
-        if (countOwned(player, RHO_ARTIFACTS) >= RHO_REQUIRED) bits |= BIT_RHO;
-        if (countOwned(player, THETA_ARTIFACTS) >= THETA_REQUIRED) bits |= BIT_THETA;
+        if (countOwned(player, WKArtifacts.DELTA_ARTIFACTS) >= DELTA_REQUIRED) bits |= BIT_DELTA;
+        if (countOwned(player, WKArtifacts.RHO_ARTIFACTS) >= RHO_REQUIRED) bits |= BIT_RHO;
+        if (countOwned(player, WKArtifacts.THETA_ARTIFACTS) >= THETA_REQUIRED) bits |= BIT_THETA;
+        if (hasFloatingScissors(player)) bits |= BIT_SCISSORS;
         return bits;
     }
     @SubscribeEvent

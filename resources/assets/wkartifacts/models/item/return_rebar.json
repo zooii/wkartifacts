@@ -92,10 +92,13 @@
 			}
 		}
 	],
-	"overrides": [
-		{"predicate": {"wkartifacts:return_rebar_using": 1}, "model": "wkartifacts:item/return_rebar_flipped"}
-	],
 	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 0, 180]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 0, 180]
+		},
 		"firstperson_righthand": {
 			"rotation": [-9, 12, 0],
 			"translation": [3.25, -4, -1.75]

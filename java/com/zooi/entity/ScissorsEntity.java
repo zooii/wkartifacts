@@ -32,12 +32,12 @@ import java.util.Set;
 public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
 
     // ======================= TUNING =======================
-    private static final int MAX_OUT_TICKS = 12;           // how long it flies out (about 24 blocks)
+    private static final int MAX_OUT_TICKS = 50;
     private static final double MAX_RANGE = 45.0;
-    private static final float STEER = 0.35f;              // how strongly it bends toward your crosshair (0 = straight line)
+    private static final float STEER = 0.45f;              // how strongly it bends toward your crosshair (0 = straight line)
     private static final double STEER_DISTANCE = 40.0;
-    private static final double RETURN_SPEED = 1.5;
-    private static final double PHANTOM_RETURN_SPEED = 1.9;
+    private static final double RETURN_SPEED = 1.12;
+    private static final double PHANTOM_RETURN_SPEED = 1.6;
     private static final double CATCH_DISTANCE = 1.8;
     private static final int MAX_RETURN_TICKS = 160;
     private static final float THROW_DAMAGE = 9.0f;
@@ -254,9 +254,8 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
 
     @Override
     protected void onHitBlock(@NotNull BlockHitResult result) {
-        // outbound: hitting a wall turns it around instead of sticking in
         if (!this.level().isClientSide && !isReturning()) {
-            ArtifactFx.play(this.level(), this.getX(), this.getY(), this.getZ(), ArtifactFx.hit(), 0.8f, 1.3f);
+            ArtifactFx.play(this.level(), this.getX(), this.getY(), this.getZ(), WKArtifacts.REBAR_RICOCHET.get(), 0.8f, 1.3f);
             startReturning();
         }
     }
@@ -268,7 +267,7 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
         float dmg = (phantom ? PHANTOM_THROW_DAMAGE : THROW_DAMAGE) * (isReturning() ? RETURN_DAMAGE_MULT : 1.0f);
 
         if (victim.hurt(this.damageSources().arrow(this, owner), dmg)) {
-            ArtifactFx.play(this.level(), victim.getX(), victim.getY(), victim.getZ(), ArtifactFx.hit(), 1.0f, 1.0f);
+            ArtifactFx.play(this.level(), victim.getX(), victim.getY(), victim.getZ(), WKArtifacts.SCISSORS_HIT.get(), 1.0f, 1.0f);
             if (this.level() instanceof ServerLevel sl) {
                 ArtifactFx.stars(sl, victim.getBoundingBox().getCenter(), 6, 0.25);
             }
