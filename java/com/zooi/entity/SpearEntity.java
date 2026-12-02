@@ -20,8 +20,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+
 import java.util.HashSet;
 import java.util.Set;
+
 public class SpearEntity extends AbstractArrow implements ItemSupplier {
     private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK = SynchedEntityData.defineId(SpearEntity.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Boolean> DATA_IS_RETURNING = SynchedEntityData.defineId(SpearEntity.class, EntityDataSerializers.BOOLEAN);
@@ -247,16 +249,7 @@ public class SpearEntity extends AbstractArrow implements ItemSupplier {
                 this.setDeltaMovement(bounceMotion);
                 this.inGround = false;
                 this.hasImpulse = true;
-                this.level().playSound(
-                        null,
-                        this.getX(),
-                        this.getY(),
-                        this.getZ(),
-                        WKArtifacts.REBAR_RICOCHET.get(),
-                        SoundSource.NEUTRAL,
-                        1.0F,
-                        1.2F
-                );
+                this.level().playSound(null,this.getX(),this.getY(),this.getZ(),WKArtifacts.REBAR_RICOCHET.get(),SoundSource.NEUTRAL,1.0F,1.2F);
             }
             return;
         }
@@ -284,16 +277,7 @@ public class SpearEntity extends AbstractArrow implements ItemSupplier {
         ItemStack spearStack = this.getItem().copy();
         RebarSpearItem.addHeat(spearStack, -5);
         this.setSpearItem(spearStack);
-        this.level().playSound(
-                null,
-                this.getX(),
-                this.getY(),
-                this.getZ(),
-                WKArtifacts.REBAR_RICOCHET.get(),
-                SoundSource.NEUTRAL,
-                1.2F,
-                1.0F
-        );
+        //this.level().playSound(null,this.getX(),this.getY(),this.getZ(),WKArtifacts.REBAR_RICOCHET.get(),SoundSource.NEUTRAL,1.2F,1.0F);
     }
     public void startReturning() {
         if (!isReturning()) {
