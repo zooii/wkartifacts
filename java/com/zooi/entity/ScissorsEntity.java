@@ -1,5 +1,4 @@
 package com.zooi.wkartifacts.entity;
-
 import com.zooi.wkartifacts.WKArtifacts;
 import com.zooi.wkartifacts.artifact.ArtifactFx;
 import com.zooi.wkartifacts.item.ScissorsItem;
@@ -25,12 +24,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.HashSet;
 import java.util.Set;
-
 public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
-
     // ======================= TUNING =======================
     private static final int MAX_OUT_TICKS = 50;
     private static final double MAX_RANGE = 45.0;
@@ -46,12 +42,8 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
     private static final float CATCH_RECOIL = 1.2f;
     private static final float PHANTOM_CATCH_RECOIL = 2.0f;
     // ======================================================
-
-    private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK =
-            SynchedEntityData.defineId(ScissorsEntity.class, EntityDataSerializers.ITEM_STACK);
-    private static final EntityDataAccessor<Boolean> DATA_IS_RETURNING =
-            SynchedEntityData.defineId(ScissorsEntity.class, EntityDataSerializers.BOOLEAN);
-
+    private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK = SynchedEntityData.defineId(ScissorsEntity.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Boolean> DATA_IS_RETURNING = SynchedEntityData.defineId(ScissorsEntity.class, EntityDataSerializers.BOOLEAN);
     private final Set<Integer> hitIds = new HashSet<>();
     private int outTicks = 0;
     private int returnTicks = 0;
@@ -60,72 +52,49 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
         super(type, level);
         this.pickup = Pickup.DISALLOWED;
     }
-
     public ScissorsEntity(Level level, LivingEntity owner, ItemStack stack) {
         super(WKArtifacts.SCISSORS_ENTITY.get(), owner, level);
         this.pickup = Pickup.DISALLOWED;
         this.setScissorsItem(stack);
     }
-
-    // ------------------------------------------------------------------ data
-
+    // --- data
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(DATA_ITEM_STACK, new ItemStack(WKArtifacts.SCISSORS.get()));
         this.entityData.define(DATA_IS_RETURNING, false);
     }
-
     public void setScissorsItem(ItemStack stack) {
         if (!stack.isEmpty()) this.entityData.set(DATA_ITEM_STACK, stack.copy());
     }
-
     @Override
     public @NotNull ItemStack getItem() {
         return this.entityData.get(DATA_ITEM_STACK);
     }
-
     @Override
-    protected @NotNull ItemStack getPickupItem() {
-        return getItem().copy();
-    }
-
-    public boolean isReturning() {
-        return this.entityData.get(DATA_IS_RETURNING);
-    }
-
+    protected @NotNull ItemStack getPickupItem() {return getItem().copy();}
+    public boolean isReturning() {return this.entityData.get(DATA_IS_RETURNING);}
     @Override
     public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.put("ScissorsItem", getItem().save(new CompoundTag()));
         tag.putBoolean("IsReturning", isReturning());
     }
-
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("ScissorsItem", 10)) setScissorsItem(ItemStack.of(tag.getCompound("ScissorsItem")));
         if (tag.contains("IsReturning")) this.entityData.set(DATA_IS_RETURNING, tag.getBoolean("IsReturning"));
     }
-
     @Override
-    protected float getWaterInertia() {
-        return 0.99F;
-    }
-
+    protected float getWaterInertia() {return 0.99F;}
     @Override
-    public void playerTouch(@NotNull Player player) {
-        // never picked up by touching: it comes back by itself
-    }
-
-    // Never hit the same entity twice in one pass
+    public void playerTouch(@NotNull Player player) {}
     @Override
     protected boolean canHitEntity(@NotNull Entity e) {
         return !hitIds.contains(e.getId()) && super.canHitEntity(e);
     }
-
-    // ------------------------------------------------------------------ tick
-
+    // --- tick
     @Override
     public void tick() {
         super.tick();
@@ -175,7 +144,6 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
             returnToOwner(player);
         }
     }
-
     // Bends the flight toward where the owner is looking ("follows the cursor")
     private void steer(Player player) {
         Vec3 target = player.getEyePosition().add(player.getLookAngle().scale(STEER_DISTANCE));
@@ -187,26 +155,22 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
         this.setDeltaMovement(v.normalize().add(want.normalize().scale(STEER)).normalize().scale(speed));
         this.hasImpulse = true;
     }
-
     private void returnToOwner(Player player) {
         this.setNoPhysics(true); // passes through blocks on the way back
         this.inGround = false;
         returnTicks++;
-
         // damage anything along the return path
         AABB sweep = this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(0.35);
         for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, sweep,
                 x -> x != player && x.isAlive() && !hitIds.contains(x.getId()))) {
             damage(e, player);
         }
-
         Vec3 to = player.getEyePosition().subtract(this.position());
         double dist = to.length();
         if (dist < CATCH_DISTANCE || returnTicks > MAX_RETURN_TICKS) {
             catchIt(player);
             return;
         }
-
         double speed = ScissorsItem.isPhantom(getItem()) ? PHANTOM_RETURN_SPEED : RETURN_SPEED;
         Vec3 dir = to.scale(1.0 / dist);
         Vec3 cur = this.getDeltaMovement();
@@ -214,7 +178,6 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
         this.setDeltaMovement(nv);
         this.hasImpulse = true;
     }
-
     private void catchIt(Player player) {
         float recoil = ScissorsItem.isPhantom(getItem()) ? PHANTOM_CATCH_RECOIL : CATCH_RECOIL;
         SpearEntity.applyRecoil(player, recoil);
@@ -229,7 +192,6 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
         }
         this.discard();
     }
-
     public void startReturning() {
         if (isReturning()) return;
         this.entityData.set(DATA_IS_RETURNING, true);
@@ -239,9 +201,7 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
         this.setDeltaMovement(Vec3.ZERO);
         this.hasImpulse = true;
     }
-
-    // ------------------------------------------------------------------ hits
-
+    // --- hits
     @Override
     protected void onHitEntity(@NotNull EntityHitResult result) {
         if (this.level().isClientSide) return;
@@ -251,7 +211,6 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
         damage(victim, owner);
         this.setDeltaMovement(this.getDeltaMovement().scale(0.94D)); // loses a little speed per enemy
     }
-
     @Override
     protected void onHitBlock(@NotNull BlockHitResult result) {
         if (!this.level().isClientSide && !isReturning()) {
@@ -259,7 +218,6 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
             startReturning();
         }
     }
-
     private void damage(LivingEntity victim, Entity owner) {
         hitIds.add(victim.getId());
         ItemStack s = getItem();
@@ -278,9 +236,7 @@ public class ScissorsEntity extends AbstractArrow implements ItemSupplier {
             }
         }
     }
-
-    // ------------------------------------------------------------------ visuals
-
+    // --- visuals
     // A glowing line plus a scatter of colorful stars behind it
     private void trail(ServerLevel sl, Vec3 prev, Vec3 curr) {
         Vec3 d = curr.subtract(prev);

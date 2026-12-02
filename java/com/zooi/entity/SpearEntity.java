@@ -8,6 +8,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -19,10 +20,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-
+import java.util.HashSet;
+import java.util.Set;
 public class SpearEntity extends AbstractArrow implements ItemSupplier {
     private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK = SynchedEntityData.defineId(SpearEntity.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Boolean> DATA_IS_RETURNING = SynchedEntityData.defineId(SpearEntity.class, EntityDataSerializers.BOOLEAN);
+    private final Set<Integer> hitIds = new HashSet<>();
     private boolean loopSoundStarted = false;
     public SpearEntity(EntityType<? extends SpearEntity> type, Level level) {
         super(type, level);
@@ -163,6 +166,11 @@ public class SpearEntity extends AbstractArrow implements ItemSupplier {
                     }
                     Vec3 vectorToPlayer = player.getEyePosition().subtract(this.position());
                     double distance = vectorToPlayer.length();
+                    net.minecraft.world.phys.AABB sweep = this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(0.35);
+                    for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, sweep,
+                            x -> x != player && x.isAlive() && !hitIds.contains(x.getId()))) {
+                        applySpearHit(e, player);
+                    }
                     if (distance < 2.0f) {
                         applyRecoil(player, 3.0F);
                         player.getPersistentData().putInt("WKA_NFTicks", 15);
@@ -262,11 +270,17 @@ public class SpearEntity extends AbstractArrow implements ItemSupplier {
     protected void onHitEntity(@NotNull EntityHitResult result) {
         if (this.level().isClientSide) {return;}
         if (!(result.getEntity() instanceof LivingEntity victim)) {return;}
-        if (victim == this.getOwner()) {return;}
+        Entity owner = this.getOwner();
+        if (victim == owner || hitIds.contains(victim.getId())) {return;}
+
         this.inGround = false;
+        applySpearHit(victim, owner);
+    }
+    private void applySpearHit(LivingEntity victim, Entity owner) {
+        hitIds.add(victim.getId());
         int heat = RebarSpearItem.getHeat(this.getItem());
         float damage = (isReturning() ? 10.0F : 16.0F) + (heat / 15.0F);
-        victim.hurt(this.damageSources().arrow(this, this.getOwner()), damage);
+        victim.hurt(this.damageSources().arrow(this, owner), damage);
         ItemStack spearStack = this.getItem().copy();
         RebarSpearItem.addHeat(spearStack, -5);
         this.setSpearItem(spearStack);
@@ -280,18 +294,20 @@ public class SpearEntity extends AbstractArrow implements ItemSupplier {
                 1.2F,
                 1.0F
         );
-        if (!isReturning()) {
-            this.startReturning();
-        }
     }
     public void startReturning() {
         if (!isReturning()) {
             setReturning(true);
+            this.hitIds.clear();
             this.inGround = false;
             this.setDeltaMovement(Vec3.ZERO);
             this.hasImpulse = true;
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WKArtifacts.REBAR_CATCH.get(), SoundSource.NEUTRAL, 0.5F, 1.0F);
         }
+    }
+    @Override
+    protected boolean canHitEntity(@NotNull Entity e) {
+        return !hitIds.contains(e.getId()) && super.canHitEntity(e);
     }
     public boolean isEmbedded() {
         return this.inGround;
