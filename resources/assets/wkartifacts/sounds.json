@@ -274,7 +274,12 @@
     ]
   },
   "absence_phase": {
+    "category": "players",
     "sounds": [ { "name": "wkartifacts:item_artifact_absence_phase", "stream": true } ]
+  },
+  "absence_phase_other": {
+    "category": "players",
+    "sounds": [ { "name": "wkartifacts:item_artifact_absence_phase_other"} ]
   },
   "blink_eye_use": {
     "category": "players",

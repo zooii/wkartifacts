@@ -257,6 +257,7 @@ public class WKArtifacts {
     public static final RegistryObject<SoundEvent> TETHER_BREAKOFF = registerSound("tether_breakoff");
     public static final RegistryObject<SoundEvent> TETHER_HOOK = registerSound("tether_hook");
     public static final RegistryObject<SoundEvent> ABSENCE_PHASE = registerSound("absence_phase");
+    public static final RegistryObject<SoundEvent> ABSENCE_PHASE_OTHER = registerSound("absence_phase_other");
     public static final RegistryObject<SoundEvent> CB_ACTIVATE = registerSound("cb_activate");
     public static final RegistryObject<SoundEvent> PP_CHARGE = registerSound("pp_charge");
     public static final RegistryObject<SoundEvent> BLINK_EYE_USE = registerSound("blink_eye_use");
