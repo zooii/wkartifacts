@@ -159,6 +159,18 @@
           }
         ]
       }
+    },
+    "obtain_pulse_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "wkartifacts:pulse_pump"
+            ]
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -174,7 +186,8 @@
       "obtain_moon_rocks",
       "obtain_trinket_gold_nugget",
       "obtain_trinket_pouch",
-      "obtain_yearning_photo"
+      "obtain_yearning_photo",
+      "obtain_pulse_pump"
     ]
   ]
 }

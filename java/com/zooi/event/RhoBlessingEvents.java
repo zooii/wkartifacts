@@ -32,7 +32,25 @@ public class RhoBlessingEvents {
     private static final UUID OVERWHELMED_SPEED_UUID = UUID.fromString("f2b3c4d5-e6f7-8a9b-0c1d-2e3f4a5b6c7d");
     private static final UUID JUDGEMENT_GRAVITY_UUID = UUID.fromString("a3c8d4e1-7b62-4f19-91d3-8e52f0c74a21");
     private static final Map<UUID, Integer> OVERWHELMED_CHARGE = new HashMap<>();
-    public static int getBlessingLevel(Player player, RhoBlessingItem.BlessingType type) {
+    public static double getDiminishingMultiplier(int count) {
+        if (count <= 0) return 0.0D;
+        double multiplier = 1.0D;
+        for (int i = 1; i < count; i++) {
+            multiplier += 1.0D / Math.pow(i + 1, 0.75D);
+        }
+        return multiplier;
+    }
+    private static void glyphs(ServerLevel level,double x,double y,double z,int count,double spread) {
+        for (int i = 0; i < count; i++) {
+            double spawnX = x + (level.random.nextDouble() - 0.5) * spread;
+            double spawnY = y + level.random.nextDouble() * 0.25;
+            double spawnZ = z + (level.random.nextDouble() - 0.5) * spread;
+            double angle = level.random.nextDouble() * Math.PI * 2.0;
+            double outwardSpeed = 0.025 + level.random.nextDouble() * 0.075;
+            level.sendParticles(WKArtifacts.GLYPH_PARTICLE.get(),spawnX, spawnY, spawnZ,0,-1.0, angle, outwardSpeed,1.0);
+        }
+    }
+    public static int getBlessingCount(Player player, RhoBlessingItem.BlessingType type) {
         if (PeripheryEvents.peripheryCheck(player, PeripheryEvents.Periphery.values())) {
             return 0;
         }
@@ -49,24 +67,31 @@ public class RhoBlessingEvents {
         }
         return type.getMaxLevel() > 0 ? Math.min(count, type.getMaxLevel()) : count;
     }
+
+    public static int getBlessingLevel(Player player, RhoBlessingItem.BlessingType type) {
+        return getBlessingCount(player, type);
+    }
     @SubscribeEvent
     public static void onPlayerHurt(LivingHurtEvent event) {
         if (event.getEntity() instanceof Player player && !player.level().isClientSide) {
             // --- PARANOIA ---
-            int paranoiaLvl = getBlessingLevel(player, RhoBlessingItem.BlessingType.PARANOIA);
-            if (paranoiaLvl > 0) {
-                float reduction = 0.15F * paranoiaLvl;
+            int paranoiaCount = getBlessingCount(player, RhoBlessingItem.BlessingType.PARANOIA);
+            if (paranoiaCount > 0) {
+                double mult = getDiminishingMultiplier(paranoiaCount);
+                float reduction = (float) (0.15D * mult);
                 event.setAmount(event.getAmount() * (1.0F - Math.min(0.75F, reduction)));
             }
             // --- NEEDLES ---
-            int needlesLvl = getBlessingLevel(player, RhoBlessingItem.BlessingType.NEEDLES);
-            if (needlesLvl > 0 && event.getSource().getEntity() instanceof LivingEntity attacker && attacker != player) {
-                float reflectDamage = needlesLvl * 2.0F;
+            int needlesCount = getBlessingCount(player, RhoBlessingItem.BlessingType.NEEDLES);
+            if (needlesCount > 0 && event.getSource().getEntity() instanceof LivingEntity attacker && attacker != player) {
+                double mult = getDiminishingMultiplier(needlesCount);
+                float reflectDamage = (float) (2.0D * mult);
                 attacker.hurt(WKArtifacts.nonAxial(player.level(), player), reflectDamage);
                 if (player.level() instanceof ServerLevel serverLevel) {
-                    serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIMSON_SPORE,attacker.getX(), attacker.getY() + (attacker.getBbHeight() * 0.5D), attacker.getZ(),15, 0.3D, 0.3D, 0.3D, 0.1D);
+                    glyphs(serverLevel, player.getX(), player.getY(), player.getZ(), 6, 1);
                 }
-                player.level().playSound(null, player.getX(), player.getY(), player.getZ(),net.minecraft.sounds.SoundEvents.THORNS_HIT,SoundSource.PLAYERS, 0.8F, 1.2F);
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                        net.minecraft.sounds.SoundEvents.THORNS_HIT, SoundSource.PLAYERS, 0.8F, 1.2F);
             }
         }
     }
@@ -87,14 +112,16 @@ public class RhoBlessingEvents {
             return;
         }
         // --- TERROR ---
-        int terrorLvl = getBlessingLevel(player, RhoBlessingItem.BlessingType.TERROR);
-        double terrorSpeed = 0.08D * terrorLvl;
-        updateAttribute(player, Attributes.MOVEMENT_SPEED, TERROR_SPEED_UUID, "Terror Speed", terrorSpeed, terrorLvl > 0);
+        int terrorCount = getBlessingCount(player, RhoBlessingItem.BlessingType.TERROR);
+        double terrorMult = getDiminishingMultiplier(terrorCount);
+        double terrorSpeed = 0.08D * terrorMult;
+        updateAttribute(player, Attributes.MOVEMENT_SPEED, TERROR_SPEED_UUID, "Terror Speed", terrorSpeed, terrorCount > 0);
+
         // --- OVERWHELMED ---
         if (!player.level().isClientSide) {
-            int overwhelmedLvl = getBlessingLevel(player, RhoBlessingItem.BlessingType.OVERWHELMED);
+            int overwhelmedCount = getBlessingCount(player, RhoBlessingItem.BlessingType.OVERWHELMED);
             CompoundTag persistentData = player.getPersistentData();
-            if (overwhelmedLvl > 0) {
+            if (overwhelmedCount > 0) {
                 int chargeTicks = persistentData.getInt("OverwhelmedCharge");
                 boolean isReady = persistentData.getBoolean("OverwhelmedReady");
                 if (player.onGround()) {
@@ -103,11 +130,13 @@ public class RhoBlessingEvents {
                     persistentData.putInt("OverwhelmedCharge", chargeTicks);
                     if (previousCharge < 100 && chargeTicks >= 100 && !isReady) {
                         persistentData.putBoolean("OverwhelmedReady", true);
-                        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), WKArtifacts.BLESSING_DOUBLE_JUMP_CHARGE.get(), SoundSource.PLAYERS, 0.4F, 1.0F);//this one
+                        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                                WKArtifacts.BLESSING_DOUBLE_JUMP_CHARGE.get(), SoundSource.PLAYERS, 0.4F, 1.0F);
                     }
                 }
                 double chargePercent = chargeTicks / 100.0D;
-                double speedBonus = Math.min(0.30D, 0.75D * chargePercent * overwhelmedLvl);
+                double overwhelmedMult = getDiminishingMultiplier(overwhelmedCount);
+                double speedBonus = Math.min(0.30D, 0.75D * chargePercent * overwhelmedMult);
                 updateAttribute(player, Attributes.MOVEMENT_SPEED, OVERWHELMED_SPEED_UUID, "Overwhelmed Speed", speedBonus, true);
             } else {
                 persistentData.remove("OverwhelmedCharge");

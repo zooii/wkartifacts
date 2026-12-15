@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
@@ -269,6 +270,20 @@ public class TrinketEvents {
         double betaReach = 2.5 * getDiminishingMultiplier(betaCount);
         handleAttributeModifier(player, ForgeMod.BLOCK_REACH.get(), BETA_BLOCK_REACH, "Beta Block Reach", betaReach, betaCount > 0);
         handleAttributeModifier(player, ForgeMod.ENTITY_REACH.get(), BETA_ENTITY_REACH, "Beta Entity Reach", betaReach, betaCount > 0);
+        if (!player.level().isClientSide) {
+            if (betaCount <= 0) return;
+            double multiplier = getDiminishingMultiplier(betaCount);
+            double pickupRange = 4.0 * multiplier;
+            for (ItemEntity itemEntity : player.level().getEntitiesOfClass(ItemEntity.class,player.getBoundingBox().inflate(pickupRange))) {
+                if (itemEntity.getItem().getItem() instanceof com.zooi.wkartifacts.item.RebarSpearItem) {
+                    continue;
+                }
+                if (player.distanceToSqr(itemEntity) > pickupRange * pickupRange) {
+                    continue;
+                }
+                itemEntity.playerTouch(player);
+            }
+        }
         // HELMET
         int helmetCount = getTrinketCount(player, TrinketItem.TrinketType.HELMET);
         double helmetKb = Math.min(1.0, 0.5 * getDiminishingMultiplier(helmetCount));

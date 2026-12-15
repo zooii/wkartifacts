@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II ",
+    "IEI",
+    " I "
+  ],
+  "key": {
+    "E": { "item": "wkartifacts:ersatz_matter" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "wkartifacts:scissors",
+    "count": 1
+  }
+}

@@ -44,8 +44,8 @@ public class PCRBlockEntity extends BlockEntity implements MenuProvider {
     private static final double MIN_PCR_DISTANCE_SQ = 64.0D * 64.0D;
     private static final Set<PCRBlockEntity> ACTIVE_INSTANCES = ConcurrentHashMap.newKeySet();
     private static final float OPEN_AMBIENT_LEVEL = 0.35f;   // how lively the sparks and arcs stay while the rift is open (0 to 1)
-    private static final float OPEN_SHOCK_RADIUS = 7.0f;     // shockwave when the rift opens (blocks from the rift)
-    private static final float OPEN_SHOCK_DAMAGE = 6.0f;     // max damage, 2 per heart
+    private static final float OPEN_SHOCK_RADIUS = 7.0f;
+    private static final float OPEN_SHOCK_DAMAGE = 6.0f;
     private static final float COLLAPSE_SHOCK_RADIUS = 12.0f;
     private static final float COLLAPSE_SHOCK_DAMAGE = 10.0f;
     private int cooldownTicks = 0;
@@ -349,6 +349,7 @@ public class PCRBlockEntity extends BlockEntity implements MenuProvider {
         RandomSource random = serverLevel.random;
         if (!PCRAssembly.get().isLoaded()) return;
         Vec3 rift = riftCenter();
+        shockwave(serverLevel, rift, COLLAPSE_SHOCK_RADIUS, COLLAPSE_SHOCK_DAMAGE, 3.0f);
         for (int i = 0; i < explosions; i++) {
             BlockPos b = randomStructureBlock(random);
             Vec3 p = b == null ? null : surfacePoint(serverLevel, b, random);

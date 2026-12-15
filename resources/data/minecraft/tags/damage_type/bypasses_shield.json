@@ -2,7 +2,10 @@
   "replace": false,
   "values": [
     "wkartifacts:non_axial",
-    "wkartifacts:gib",
-    "wkartifacts:voided"
+    "wkartifacts:non_axial_byen",
+    "wkartifacts:telefrag",
+    "wkartifacts:telefrag_byen",
+    "wkartifacts:voided",
+    "wkartifacts:voided_byen"
   ]
 }

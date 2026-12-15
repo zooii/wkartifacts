@@ -125,22 +125,23 @@ public class RhoBlessingItem extends Item {
         super.appendHoverText(stack, level, tooltipComponents, isAdvanced);
     }
     private @NotNull Component getDesc(int count, String descKey) {
+        double mult = RhoBlessingEvents.getDiminishingMultiplier(count);
         Component desc;
         switch (this.blessingType) {
             case NEEDLES -> {
-                int reflectDamage = count * 2;
-                desc = Component.translatable(descKey, reflectDamage, count, this.blessingType.getMaxLevel());
+                double reflectDamage = 2.0D * mult;
+                desc = Component.translatable(descKey, String.format(Locale.ROOT, "%.1f", reflectDamage), count, this.blessingType.getMaxLevel());
             }
             case PARANOIA -> {
-                int damageReduction = Math.min(30, count * 15);
+                int damageReduction = (int) Math.round(Math.min(0.75D, 0.15D * mult) * 100.0D);
                 desc = Component.translatable(descKey, damageReduction, count, this.blessingType.getMaxLevel());
             }
             case TERROR -> {
-                int speedPercent = count * 8;
-                desc = Component.translatable(descKey, speedPercent, count, this.blessingType.getMaxLevel());
+                double speedPercent = 8.0D * mult;
+                desc = Component.translatable(descKey, String.format(Locale.ROOT, "%.1f", speedPercent), count, this.blessingType.getMaxLevel());
             }
             case OVERWHELMED -> {
-                double maxSpeedBonus = count * 75.0;
+                double maxSpeedBonus = 75.0D * mult;
                 desc = Component.translatable(descKey, String.format(Locale.ROOT, "%.0f", maxSpeedBonus), count);
             }
             case JUDGEMENT -> desc = Component.translatable(descKey);

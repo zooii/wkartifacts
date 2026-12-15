@@ -55,7 +55,7 @@
   "block.wkartifacts.rho_altar": "Rho Altar",
 
   "item.wkartifacts.the_beta": "§dThe Beta",
-  "item.wkartifacts.the_beta.desc": "Grants +%1$s blocks of extra reach. [%2$s active]",
+  "item.wkartifacts.the_beta.desc": "Grants +%1$s blocks of extra reach and +%2$s extra item pickup range. [%3$s active]",
   "item.wkartifacts.the_beta.flavor": "Produced by the SRA. Very informative.",
 
   "item.wkartifacts.moon_rocks": "§dVial of \"Moon Rocks\"",
@@ -108,23 +108,23 @@
 
   "item.wkartifacts.pulse_pump": "§dPulse Pump",
   "item.wkartifacts.pulse_pump.desc": "Grants a midair jump while above 45% charge. Use to charge 15%. Each pump jumps on its own. You can have multiple, though they won't get stronger.",
-  "item.wkartifacts.pulse_pump.flavor": "HES insured! At least, that's what you think you heard, but you can't really trust your hearing since Δ-0045 breached.",
+  "item.wkartifacts.pulse_pump.flavor": "HES insured! That is if you've not voided the warranty already.",
 
 
   "item.wkartifacts.blessing_needles": "§oNeedles",
-  "item.wkartifacts.blessing_needles.desc": "Deal +%d reflective damage when struck. [%d/%d active]",
+  "item.wkartifacts.blessing_needles.desc": "Deal +%1$s reflective damage when struck. [%2$d/%3$d active]",
   "item.wkartifacts.blessing_needles.flavor": "Something is under your skin.",
 
   "item.wkartifacts.blessing_paranoia": "§oParanoia",
-  "item.wkartifacts.blessing_paranoia.desc": "Reduces incoming damage by %d%%. [%d/%d active]",
+  "item.wkartifacts.blessing_paranoia.desc": "Reduces incoming damage by %1$d%%. [%2$d/%3$d active]",
   "item.wkartifacts.blessing_paranoia.flavor": "You are being watched.",
 
   "item.wkartifacts.blessing_terror": "§oTerror",
-  "item.wkartifacts.blessing_terror.desc": "Increases movement speed by +%d%%. [%d/%d active]",
+  "item.wkartifacts.blessing_terror.desc": "Increases movement speed by +%1$s%%. [%2$d/%3$d active]",
   "item.wkartifacts.blessing_terror.flavor": "You feel immense dread.",
 
   "item.wkartifacts.blessing_overwhelmed": "§lOverwhelmed",
-  "item.wkartifacts.blessing_overwhelmed.desc": "Grounded movement builds up to +%s%% movement speed. Rapidly fades midair. [%d active]",
+  "item.wkartifacts.blessing_overwhelmed.desc": "Grounded movement builds up to +%1$s%% movement speed. Full charge grants a double jump charge. Speed rapidly fades midair. [%2$d active]",
   "item.wkartifacts.blessing_overwhelmed.flavor": "Reality is too much, time slips like water.",
 
   "item.wkartifacts.blessing_judgement": "§lJudgement",
@@ -132,11 +132,17 @@
   "item.wkartifacts.blessing_judgement.flavor": "You are no longer human. You no longer belong to yourself.",
 
   "death.attack.wkartifacts.non_axial": "%1$s was twisted out of axis.",
-  "death.attack.wkartifacts.non_axial.player": "%1$s was twisted out of axis by %2$s.",
+  "death.attack.wkartifacts.non_axial.player": "%1$s was twisted out of axis whilst trying to escape %2$s.",
+  "death.attack.wkartifacts.non_axial_byen": "%1$s was twisted out of axis by %2$s.",
+  "death.attack.wkartifacts.non_axial_byen.item": "%1$s was twisted out of axis by %2$s using %3$s.",
   "death.attack.wkartifacts.voided": "%1$s was voided.",
-  "death.attack.wkartifacts.voided.player": "%1$s was voided by %2$s.",
-  "death.attack.wkartifacts.gib": "%1$s was telefragged.",
-  "death.attack.wkartifacts.gib.player": "%1$s was telefragged by %2$s.",
+  "death.attack.wkartifacts.voided.player": "%1$s was voided whilst trying to escape %2$s.",
+  "death.attack.wkartifacts.voided_byen": "%1$s was voided by %2$s.",
+  "death.attack.wkartifacts.voided_byen.item": "%1$s was voided by %2$s using %3$s.",
+  "death.attack.wkartifacts.telefrag": "%1$s was telefragged.",
+  "death.attack.wkartifacts.telefrag.player": "%1$s was telefragged whilst trying to escape %2$s.",
+  "death.attack.wkartifacts.telefragged_byen": "%1$s was telefragged by %2$s.",
+  "death.attack.wkartifacts.telefragged_byen.item": "%1$s was telefragged by %2$s using %3$s.",
   "key.categories.wkartifacts": "WK Artifacts",
   "key.wkartifacts.remote_mode": "Toggle Remote Mode"
 }

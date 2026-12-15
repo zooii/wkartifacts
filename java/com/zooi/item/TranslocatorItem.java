@@ -5,9 +5,6 @@ import com.zooi.wkartifacts.event.PeripheryEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -29,7 +26,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-
 public class TranslocatorItem extends Item {
     private static final Map<UUID, Vec3> LAST_SPIRAL = new HashMap<>();
     public TranslocatorItem(Properties properties) {
@@ -39,13 +35,13 @@ public class TranslocatorItem extends Item {
         CustomGlint.write(
                 stack,
                 CustomGlint.AURORA,
-                new int[]{ 0xFFFF4444, 0xFFFFA8A8 },
+                new int[]{ 0xFFAA0000, 0xFF880000 },
                 1.0f,
                 true,
                 1.0f,
                 false
         );
-        CustomGlint.setGlowColors(stack, new int[]{ 0xFFFF7C7C, 0xFFFFADAD });
+        CustomGlint.setGlowColors(stack, new int[]{ 0xFFAA0000, 0xFFA81717 });
     }
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
@@ -177,7 +173,7 @@ public class TranslocatorItem extends Item {
                 ArtifactFx.line(level, WKArtifacts.PINK_LINE_PARTICLE.get(), from, to);
             }
         }
-        level.sendParticles(ParticleTypes.CRIMSON_SPORE, center.x, center.y, center.z, 4, 0.15, 0.15, 0.15, 0.01);
+        //level.sendParticles(ParticleTypes.CRIMSON_SPORE, center.x, center.y, center.z, 4, 0.15, 0.15, 0.15, 0.01);
     }
     @Override
     public void releaseUsing(@NotNull ItemStack stack, Level level, @NotNull LivingEntity entity, int timeLeft) {
@@ -206,7 +202,7 @@ public class TranslocatorItem extends Item {
             if (entityHit != null && entityHit.getEntity() instanceof LivingEntity victim) {
                 Vec3 tpDestination = victim.position();
                 boolean wasAlive = !victim.isDeadOrDying();
-                victim.hurt(WKArtifacts.gibbed(level, player), 30.0F);
+                victim.hurt(WKArtifacts.telefragged(level, player), 30.0F);
                 boolean isKilled = wasAlive && victim.isDeadOrDying();
                 if (isKilled) {
                     level.playSound(null, tpDestination.x, tpDestination.y, tpDestination.z,

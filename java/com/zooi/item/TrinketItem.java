@@ -151,7 +151,8 @@ public class TrinketItem extends Item {
             }
             case THE_BETA -> {
                 double reachBoost = 2.5 * multiplier;
-                desc = Component.translatable(descKey, String.format(Locale.ROOT, "%.1f", reachBoost), count);
+                double pickupRange = 4.0 * multiplier;
+                desc = Component.translatable(descKey, String.format(Locale.ROOT, "%.1f", reachBoost), String.format(Locale.ROOT, "%.1f", pickupRange), count);
             }
             case YEARNING_PHOTO -> {
                 int speedPercent = (int) Math.round((0.02 * multiplier) * 1000);
@@ -261,7 +262,7 @@ public class TrinketItem extends Item {
                     float charge = Math.min(100.0f, TrinketEvents.getPumpCharge(stack) + 15.0f); // each crank adds 15%
                     stack.getOrCreateTag().putFloat("Charge", charge);
                     level.playSound(null, player.getX(), player.getY(), player.getZ(), WKArtifacts.PP_CHARGE.get(),
-                            SoundSource.PLAYERS, 0.7f, 0.7f + charge / 100.0f * 0.9f);
+                            SoundSource.PLAYERS, 0.45f, 0.7f + charge / 100.0f * 0.9f);
                     player.displayClientMessage(Component.literal("PULSE: " + (int) charge + "%"), true);
                 }
                 player.getCooldowns().addCooldown(this, 5);

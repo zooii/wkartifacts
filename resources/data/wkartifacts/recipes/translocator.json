@@ -3,13 +3,12 @@
   "pattern": [
     "IBI",
     "IEI",
-    " R "
+    "III"
   ],
   "key": {
-    "E": { "item": "minecraft:diamond" },
+    "E": { "item": "wkartifacts:sacrificial_due" },
     "B": { "item": "wkartifacts:blink_eye" },
-    "I": { "item": "minecraft:iron_ingot" },
-    "R": { "item": "minecraft:redstone" }
+    "I": { "item": "minecraft:iron_ingot" }
   },
   "result": {
     "item": "wkartifacts:translocator",

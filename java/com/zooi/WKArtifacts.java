@@ -306,10 +306,13 @@ public class WKArtifacts {
     // --- LOOT TABLE ---
     public static final RegistryObject<Codec<AddTableLootModifier>> ADD_TABLE =
             LOOT_MODIFIER_SERIALIZERS.register("add_table", AddTableLootModifier.CODEC);
-    // --- DAMAGE TYPES ---
+    // --- DAMAGE TYPES --- byen = by entity
     public static final ResourceKey<DamageType> NON_AXIAL = ResourceKey.create(Registries.DAMAGE_TYPE,new ResourceLocation(MOD_ID, "non_axial"));
+    public static final ResourceKey<DamageType> NON_AXIAL_BYEN = ResourceKey.create(Registries.DAMAGE_TYPE,new ResourceLocation(MOD_ID, "non_axial_byen"));
     public static final ResourceKey<DamageType> VOIDED = ResourceKey.create(Registries.DAMAGE_TYPE,new ResourceLocation(MOD_ID, "voided"));
-    public static final ResourceKey<DamageType> GIBBED = ResourceKey.create(Registries.DAMAGE_TYPE,new ResourceLocation(MOD_ID, "gib"));
+    public static final ResourceKey<DamageType> VOIDED_BYEN = ResourceKey.create(Registries.DAMAGE_TYPE,new ResourceLocation(MOD_ID, "voided_byen"));
+    public static final ResourceKey<DamageType> TELEFRAGGED = ResourceKey.create(Registries.DAMAGE_TYPE,new ResourceLocation(MOD_ID, "telefrag"));
+    public static final ResourceKey<DamageType> TELEFRAGGED_BYEN = ResourceKey.create(Registries.DAMAGE_TYPE,new ResourceLocation(MOD_ID, "telefrag_byen"));
     public static DamageSource nonAxial(Level level) {
         return new DamageSource(
                 level.registryAccess()
@@ -317,11 +320,11 @@ public class WKArtifacts {
                         .getHolderOrThrow(WKArtifacts.NON_AXIAL)
         );
     }
-    public static DamageSource nonAxial(Level level, @Nullable Entity attacker) {
+    public static DamageSource nonAxial(Level level, Entity attacker) {
         return new DamageSource(
                 level.registryAccess()
                         .registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(WKArtifacts.NON_AXIAL),
+                        .getHolderOrThrow(WKArtifacts.NON_AXIAL_BYEN),
                 attacker
         );
     }
@@ -332,26 +335,26 @@ public class WKArtifacts {
                         .getHolderOrThrow(WKArtifacts.VOIDED)
         );
     }
-    public static DamageSource voided(Level level, @Nullable Entity attacker) {
+    public static DamageSource voided(Level level, Entity attacker) {
         return new DamageSource(
                 level.registryAccess()
                         .registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(WKArtifacts.VOIDED),
+                        .getHolderOrThrow(WKArtifacts.VOIDED_BYEN),
                 attacker
         );
     }
-    public static DamageSource gibbed(Level level) {
+    public static DamageSource telefragged(Level level) {
         return new DamageSource(
                 level.registryAccess()
                         .registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(WKArtifacts.GIBBED)
+                        .getHolderOrThrow(WKArtifacts.TELEFRAGGED)
         );
     }
-    public static DamageSource gibbed(Level level, @Nullable Entity attacker) {
+    public static DamageSource telefragged(Level level, Entity attacker) {
         return new DamageSource(
                 level.registryAccess()
                         .registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(WKArtifacts.GIBBED),
+                        .getHolderOrThrow(WKArtifacts.TELEFRAGGED_BYEN),
                 attacker
         );
     }
