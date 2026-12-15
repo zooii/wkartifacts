@@ -42,7 +42,7 @@ public class PlayerEvents {
     @SubscribeEvent
     public static void onPlayerHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (event.getSource().is(WKArtifacts.NON_AXIAL)) {
+        if (event.getSource().is(WKArtifacts.NON_AXIAL) || event.getSource().is(WKArtifacts.NON_AXIAL_BYEN)) {
             NetworkHandler.INSTANCE.send(
                     PacketDistributor.PLAYER.with(() -> player), new com.zooi.wkartifacts.network.S2CNonAxialDamagePacket()
             );
